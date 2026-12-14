@@ -2246,9 +2246,12 @@ html[data-route="office"] #office-work .case-card p{color:rgba(255,255,255,.85)}
 
 /* Separate translate layers preserve the existing hover and reveal transforms. */
 [data-parallax]{translate:0 var(--parallax-y,0px)}
-[data-parallax="image"]{scale:1.12}
+[data-parallax="image"]{scale:1.32}
 [data-parallax-frame]{overflow:hidden}
 .detail-hero[data-parallax-frame]{border-radius:20px}
+.parallax-work-frame{position:relative;display:block;aspect-ratio:9/10;overflow:hidden;border-radius:var(--r-md)}
+.parallax-work-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.parallax-work-frame{aspect-ratio:3/2}}
 @media(prefers-reduced-motion:reduce){[data-parallax]{translate:none!important;scale:none!important}}
 
 </style>
@@ -4454,30 +4457,44 @@ function initReveal(){
   },{rootMargin:'0px 0px -8%',threshold:.05});
   els.forEach(e=>io.observe(e));
 }
-/* Static content gets gentle depth; interactive showcases keep their existing motion. */
+/* Scroll depth composes with the existing reveal, hover and showcase transforms. */
 function initParallax(){
   const root=q('#main');
-  if(!root||!window.CSS?.supports?.('translate','0 1px')||!window.CSS.supports('scale','1.12'))return;
+  if(!root||!window.CSS?.supports?.('translate','0 1px')||!window.CSS.supports('scale','1.32'))return;
   const groups=[],claimed=new Set();
-  function addGroup(anchor,elements,distance=18,image=false){
+  function addGroup(anchor,elements,distance=32,image=false){
     const targets=elements.filter(element=>!claimed.has(element)&&!element.hasAttribute('data-reveal'));
     if(!targets.length)return;
     targets.forEach(element=>claimed.add(element));
     groups.push({anchor,targets,distance,image,current:0,target:0,visible:false,ready:false});
   }
-  function addText(selector,children,distance=18){
+  function addText(selector,children,distance=32){
     qa(selector,root).forEach(anchor=>addGroup(anchor,qa(children,anchor),distance));
   }
-  qa('.blog-media,.sc8-media,.case-media,.episode-media,.detail-hero,.office-banner',root).forEach(frame=>{
-    const image=q('img',frame);if(image)addGroup(frame,[image],32,true);
+  qa('.blog-media,.sc8-media,.case-media,.episode-media,.detail-hero,.office-banner,.career-block-media',root).forEach(frame=>{
+    const image=q('img',frame);if(image)addGroup(frame,[image],96,true);
   });
-  qa('.hero-media',root).forEach(image=>addGroup(image.closest('.hero'),[image],32,true));
-  addText('.page-hero',':scope > h1,:scope > .intro',24);
-  addText('.detail-head',':scope > .tag-row,:scope > h1,:scope > .byline',20);
+  qa('.hero-media',root).forEach(image=>addGroup(image.closest('.hero'),[image],120,true));
+  qa('.hero-content',root).forEach(content=>addGroup(content.closest('.hero'),[content],-48));
+  qa('.work-pair',root).forEach(pair=>{
+    qa('img',pair).forEach((image,index)=>{
+      let frame=image.parentElement;
+      if(!frame.classList.contains('parallax-work-frame')){
+        frame=document.createElement('span');frame.className='parallax-work-frame';
+        image.before(frame);frame.append(image);
+      }
+      addGroup(frame,[image],index%2 ? -96 : 96,true);
+    });
+  });
+  qa('.leader-stage',root).forEach(stage=>addGroup(stage.closest('.leader-browser'),[stage],64));
+  qa('.ag3-body',root).forEach(body=>addGroup(body.closest('section'),[body],40));
+  qa('.news > .news-list',root).forEach(list=>addGroup(list.closest('section'),[list],28));
+  addText('.page-hero',':scope > h1,:scope > .intro',40);
+  addText('.detail-head',':scope > .tag-row,:scope > h1,:scope > .byline',28);
   addText('.page-split,.page-values,.page-cta',':scope > *');
-  addText('.detail-section',':scope > *',12);
+  addText('.detail-section',':scope > *',20);
   qa('.team-grid',root).forEach(grid=>addGroup(grid.parentElement,[grid]));
-  qa('.exp6-list',root).forEach(list=>addGroup(list.closest('section'),[list],12));
+  qa('.exp6-list',root).forEach(list=>addGroup(list.closest('section'),[list],28));
   qa(':scope > .section',root).forEach(section=>{
     if(q(':scope > .news-list',section)&&!q('[data-reveal]',section)){
       addGroup(section,qa(':scope > .section-head,:scope > .news-list',section));
@@ -4493,9 +4510,10 @@ function initParallax(){
     groups.forEach((group,index)=>{
       const rect=bounds[index];
       group.visible=rect.height>0&&rect.bottom>-80&&rect.top<viewport+80;
-      const travel=(group.image?Math.min(group.distance,rect.height*.05):group.distance)*mobile;
+      const limit=Math.abs(group.distance);
+      const travel=(group.image?Math.min(limit,rect.height*.14):limit)*mobile;
       const progress=clamp((viewport/2-rect.top-rect.height/2)/(viewport/2+rect.height/2),-1,1);
-      group.target=progress*travel;
+      group.target=progress*travel*Math.sign(group.distance);
       group.current=clamp(group.current,-travel,travel);
     });
     needsMeasure=false;
@@ -5132,7 +5150,7 @@ function intro(){
 }
 
 /* ---------- Start ---------- */
-initRails();initCine();initWork();enhanceFilters();initJobs();initLeaders();initExpertise();initExp5();initAgencies();initChips();initBlog();initBenefits();initNews();initCursor();initForms();initLocations();initOfficeNav();initReveal();initParallax();initCounters();
+initParallax();initRails();initCine();initWork();enhanceFilters();initJobs();initLeaders();initExpertise();initExp5();initAgencies();initChips();initBlog();initBenefits();initNews();initCursor();initForms();initLocations();initOfficeNav();initReveal();initCounters();
 intro().then(()=>{heroIn();return cookieFlow()}).then(locationFlow);
 /* Scroll to a section named in the route (--s-locations) or a plain #id */
 const startSection=params.get('s')||(location.hash&&!isRouteHash(location.hash)?location.hash.slice(1):'');
