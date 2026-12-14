@@ -2156,6 +2156,19 @@ main img:not(.group-logo img):not(.agency-logo){filter:none!important}
 #agencies.ag3 .ag3-stat{border-top:0!important;position:relative}#agencies.ag3 .ag3-stat::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--yellow);transform-origin:left;transform:scaleX(var(--line,1))}
 /* Regional CEO quote: full section, yellow background, as large as the leadership section */
 .section.region-intro{background:var(--yellow)!important;min-height:min(86svh,820px);display:flex!important;align-items:center}
+.section.region-overview{background:#fff;color:var(--navy);padding:clamp(48px,6vw,112px) var(--edge);padding-left:var(--edge)!important;padding-right:var(--edge)!important}
+.region-overview-stage{width:100%}
+.region-overview-title{margin:0 0 clamp(32px,4vw,64px);font-size:clamp(3.25rem,6vw,7rem)!important;font-weight:500;line-height:1.02;letter-spacing:-.05em}
+.region-overview-title span{color:var(--green)}
+.region-overview-copy{width:100%;max-width:none;font-size:clamp(1.5rem,2.35vw,4.5rem);font-weight:400;line-height:1.28;letter-spacing:-.025em}
+.region-overview-text{margin:0 0 .85em}
+.region-overview-text:last-child{margin-bottom:0}
+.region-story-word{display:inline-block}
+.region-overview.is-cinematic .region-story-word{opacity:calc(.52 + var(--story-fill,1)*.48);translate:0 calc((1 - var(--story-fill,1))*.12em);transition:opacity .2s linear,translate .3s var(--ease)}
+.region-overview.is-cinematic-pinned{height:var(--story-height)}
+.region-overview.is-cinematic-pinned .region-overview-stage{position:sticky;top:var(--story-sticky-top)}
+@media (prefers-reduced-motion:reduce){.region-overview.is-cinematic-pinned{height:auto}.region-overview.is-cinematic-pinned .region-overview-stage{position:static}.region-overview.is-cinematic .region-story-word{opacity:1;translate:none;transition:none}}
+.expertise-summary .exp6-panel p:last-child{margin-bottom:0}
 .region-intro .region-quote{display:grid!important;grid-template-columns:minmax(220px,360px) minmax(0,1fr);grid-template-areas:"photo quote" "photo cap";column-gap:var(--gap-l);row-gap:30px;align-items:center;width:100%;padding:0!important;background:transparent!important;border-radius:0!important}
 .region-intro .region-quote blockquote{grid-area:quote;align-self:end;margin:0;font-size:var(--fs-h2)!important;line-height:1.15!important;font-weight:600!important;letter-spacing:-.02em;color:var(--navy)}
 .region-intro .region-quote figcaption{display:contents}
@@ -3505,12 +3518,23 @@ const dummyPick=(seed,arr,n)=>{let h=0;for(const ch of seed)h=(h*31+ch.charCodeA
 /* Regional page content (dummy where the region has nothing confirmed) */
 const regionContent={
   'north-america':{lead:'Esty Pujadas',quoteReal:true,
+    overview:[
+      'Across North America, we help organisations communicate with clarity and build trust with the people who matter to them. Our teams bring local knowledge and a wider perspective to each brief, connecting corporate communications, public affairs, brand storytelling and digital content around a clear shared purpose.',
+      'We start by listening to the audiences, issues and ambitions behind each brief. From an initial conversation through to delivery, our focus is on clear thinking, useful ideas and communication that people can understand. By connecting specialists across our network, we shape a coordinated approach that reflects local priorities while supporting the wider goals of an organisation.'
+    ],
     heroTitle:'North America',heroIntro:'Our North American teams bring together strategic communications and local market knowledge across the region.',
     leaders:()=>[personByName('Esty Pujadas'),personByName('Bob Conrad'),personByName('Alla Shkiler'),...dummyPick('na-team',DUMMY.people,2).map((n,i)=>({name:n,role:DUMMY.roles[i+1],dummy:true}))],
     work:[], contact:'americas@grayling.com',
     languages:{es:{label:'Español',heroTitle:'Norteamérica',heroIntro:'Texto de ejemplo. Nuestros equipos en Norteamérica combinan comunicación estratégica y conocimiento del mercado local.',contactTitle:'Contacta con nuestro equipo de Norteamérica'}}},
-  'uk':{lead:'Tanya Joseph'},
+  'uk':{lead:'Tanya Joseph',overview:[
+    'Our UK teams bring together an understanding of business, culture, communities and public policy. We help organisations explain what they stand for, reach the audiences they need to engage and take part in the conversations shaping their future. Each brief begins with a clear view of the people and priorities behind it.',
+    'We combine strategic advice with creative ideas and practical delivery, drawing on expertise from across the Group. Whether the focus is a brand launch, a change programme or an important public issue, we build communication around a shared objective. Local knowledge and connections across our network help us shape work that is relevant, clear and consistent.'
+  ]},
   'europe-middle-east':{lead:'Jonny Curtis',
+    overview:[
+      'Across Europe and the Middle East, local context shapes how organisations are understood. Our teams bring an awareness of markets, languages and communities to the challenges our clients face. We connect that knowledge with communications expertise to help businesses build relationships, explain their decisions and communicate with confidence.',
+      'A shared approach brings regional perspectives together without losing the detail that matters in each market. We begin with the audience, agree a clear direction and bring the right people into the conversation. From corporate reputation and public affairs to brand and digital programmes, our aim is to turn a complex brief into communication that feels focused, useful and relevant.'
+    ],
     heroTitle:'Europe &amp; Middle East',heroIntro:'Our teams across Europe and the Middle East connect market insight with communications, corporate affairs and public affairs expertise.',
     leaders:()=>['Jonny Curtis','Uneke Dekkers','Eduardo Fuentes','Jessica Brobald','Klara Banaszewska','Peter Fecko','Sigrid Krupica','Yoann Besse','Nataša Trslić Štambak','Anna Balíčková','Cristi Cretzan','Eszter Szőke'].map(personByName).filter(Boolean),
     work:['Accell Group','Goethe-Institut'], contact:'europe@grayling.com',
@@ -3518,6 +3542,10 @@ const regionContent={
       fr:{label:'Français',heroTitle:'Europe &amp; Moyen-Orient',heroIntro:'Texte d’exemple. Nos équipes en Europe et au Moyen-Orient associent connaissance des marchés et expertise en communication.',contactTitle:'Contactez notre équipe Europe'},
       pl:{label:'Polski',heroTitle:'Europa i Bliski Wschód',heroIntro:'Tekst przykładowy. Nasze zespoły w Europie i na Bliskim Wschodzie łączą wiedzę o rynku z doświadczeniem komunikacyjnym.',contactTitle:'Skontaktuj się z naszym zespołem w Europie'}}},
   'apac':{lead:'Jasmine Yap',
+    overview:[
+      'Our Asia Pacific teams help organisations connect with audiences across a diverse regional landscape. We bring local market knowledge together with a wider view of business, culture and communication. By listening to each audience and understanding the context around a brief, we shape a clear direction and a practical way forward.',
+      'We connect specialists across our network to support a range of communications needs, from building a brand story to explaining organisational change. Our approach combines careful planning, creative thinking and close collaboration with client teams. The aim is to build programmes that reflect local priorities, communicate a consistent message and give people a clear reason to engage.'
+    ],
     heroTitle:'APAC',heroIntro:'Our Asia Pacific network brings together Grayling and CDR teams across the region.',
     leaders:()=>['Jasmine Yap','Danny Tan','Nancy Wu'].map(personByName).filter(Boolean),
     work:['HTC'], contact:'apac@grayling.com',
@@ -3616,13 +3644,21 @@ const allWork=[...publishedWork,...publishedRegionalWork,...officeWork].map(([cl
 
 /* ---------- Route ---------- */
 const route={office:params.get('office'),region:params.get('region'),page:params.get('page'),lang:params.get('lang')};
+/* Regional expertise stays on the regional page; legacy detail URLs return to its summary. */
+if(route.region&&!route.office&&(route.page==='expertise'||route.page==='service')){
+  route.page=null;params.delete('page');params.delete('id');params.set('s','expertise');
+  const canonical=encodeRoute({region:route.region,lang:route.lang,s:'expertise'});
+  try{window.history.replaceState(null,'',location.pathname+canonical)}catch{}
+}
 const activeOffice=route.office?offices.find(o=>o.slug===route.office):null;
 const activeRegion=route.region?regionPages.find(r=>r.key===route.region):null;
 const site=activeRegion?(sites[activeRegion.key]||fallbackSite(activeRegion)):sites.global;
 const translation=activeRegion&&site.languages?.[route.lang]||null;
 const T=key=>translation?.[key]??site[key];
 const regionQuery=activeRegion?`region=${activeRegion.key}&`:'';
-const pageHref=(page,id,extra='')=>encodeRoute({region:activeRegion?.key,page,id,...Object.fromEntries(new URLSearchParams(extra))});
+const pageHref=(page,id,extra='')=>activeRegion&&(page==='expertise'||page==='service')
+  ?encodeRoute({region:activeRegion.key,lang:route.lang,s:'expertise'})
+  :encodeRoute({region:activeRegion?.key,page,id,...Object.fromEntries(new URLSearchParams(extra))});
 const officeHref=o=>encodeRoute({office:o.slug});
 const regionHref=key=>encodeRoute({region:key});
 const globalHref='#home';
@@ -3711,12 +3747,12 @@ function aboutSection(){
 function expertiseSection(){
   /* Burson-style: heading with a small Explore button, then the six areas as arcs taken from the Grayling Group logo */
   const angles=[0,60,120,180,240,300];
-  return `<section class="section expertise exp5" id="expertise" aria-labelledby="expertise-title">
+  return `<section class="section expertise exp5${activeRegion?' expertise-summary':''}" id="expertise" aria-labelledby="expertise-title">
     <div class="exp5-head" data-reveal><div><h2 id="expertise-title">Expertise</h2>${T('expertiseIntro')?`<p class="intro">${esc(T('expertiseIntro'))}</p>`:''}</div>
-      <a class="exp5-explore" href="${pageHref('expertise')}">Explore${LU.arrowRight}</a></div>
+      ${activeRegion?'':`<a class="exp5-explore" href="${pageHref('expertise')}">Explore${LU.arrowRight}</a>`}</div>
     <div class="exp6-list">
       ${[services.slice(0,Math.ceil(services.length/2)),services.slice(Math.ceil(services.length/2))].map((col,c)=>`<div class="exp6-col">${col.map((s,j)=>{const i=c*Math.ceil(services.length/2)+j;return `<div class="exp6-item"><h3><button type="button" class="exp6-btn" aria-expanded="false" aria-controls="exp6-p${i}" id="exp6-b${i}"><span>${esc(s.title)}</span><span class="exp6-plus arrow-dot" aria-hidden="true">${LU.arrowRight}</span></button></h3>
-        <div class="exp6-panel" id="exp6-p${i}" role="region" aria-labelledby="exp6-b${i}" hidden><p>${esc(s.intro)}</p><a class="text-link light" href="${pageHref('service',s.slug)}">Explore ${esc(s.title)}${LU.arrowRight}</a></div></div>`}).join('')}</div>`).join('')}
+        <div class="exp6-panel" id="exp6-p${i}" role="region" aria-labelledby="exp6-b${i}" hidden><p>${esc(s.intro)}</p>${activeRegion?'':`<a class="text-link light" href="${pageHref('service',s.slug)}">Explore ${esc(s.title)}${LU.arrowRight}</a>`}</div></div>`}).join('')}</div>`).join('')}
     </div>
   </section>`;
 }
@@ -3854,6 +3890,12 @@ function careersSection(){
       ${viewAll(pageHref('careers'),'More opportunities')}
     </div>
   </section>`;
+}
+function regionalOverviewSection(){
+  if(!activeRegion)return '';
+  const copy=regionContent[activeRegion.key].overview;
+  const words=text=>text.split(/\s+/).map(word=>`<span class="region-story-word">${esc(word)}</span>`).join(' ');
+  return `<section class="section region-overview" aria-labelledby="region-why-us-title"><div class="region-overview-stage"><h2 class="region-overview-title" id="region-why-us-title">Why <span>us?</span></h2><div class="region-overview-copy">${copy.map(text=>`<p class="region-overview-text">${words(text)}</p>`).join('')}</div></div></section>`;
 }
 /* Regional introduction: CEO quote (placeholder until an approved quote exists) */
 function quoteSection(){
@@ -3994,7 +4036,7 @@ function contactSection(){
 function siteMain(){
   /* Regional pages follow the architecture diagram: introduction and CEO quote, leadership, regional work,
      global Expertise, office directory, enquiry contacts. */
-  if(activeRegion)return heroSection()+quoteSection()+leadershipSection()+workSection(regionWork())+expertiseSection()+locationsSection()+contactSection();
+  if(activeRegion)return heroSection()+regionalOverviewSection()+quoteSection()+leadershipSection()+workSection(regionWork())+expertiseSection()+locationsSection()+contactSection();
   return heroSection()+aboutSection()+expertiseSection()+workSection()+agenciesSection()+leadershipSection()+newsSection()+careersSection()+locationsSection()+contactSection();
 }
 
@@ -4456,6 +4498,71 @@ function initReveal(){
     batch.forEach((el,i)=>{io.unobserve(el);el.classList.add('revealed');animate(el,{opacity:[0,1],transform:['translateY(28px)','translateY(0)']},{duration:.7,delay:Math.min(i,5)*.07,ease:[.22,1,.36,1]})});
   },{rootMargin:'0px 0px -8%',threshold:.05});
   els.forEach(e=>io.observe(e));
+}
+/* Regional Why us: scroll through the copy; pin only when the whole text fits. */
+function initRegionalStory(){
+  const section=q('.region-overview');
+  if(!section)return;
+  const stage=q('.region-overview-stage',section);
+  const paragraphs=qa('.region-overview-text',section).map(element=>({element,words:qa('.region-story-word',element).map(element=>({element,fill:null}))}));
+  const words=paragraphs.flatMap(paragraph=>paragraph.words);
+  if(!stage||!words.length)return;
+  const clamp=value=>Math.min(1,Math.max(0,value));
+  let frame=0,needsMeasure=true,pinned=false,start=0,distance=1;
+  function paint(records,progress){
+    const head=progress*(records.length+3);
+    records.forEach((word,index)=>{
+      const fill=clamp((head-index)/3).toFixed(2);
+      if(fill===word.fill)return;
+      word.element.style.setProperty('--story-fill',fill);word.fill=fill;
+    });
+  }
+  function measure(){
+    const style=getComputedStyle(section);
+    const paddingTop=parseFloat(style.paddingTop)||0,paddingBottom=parseFloat(style.paddingBottom)||0;
+    const stickyTop=(q('.site-header')?.getBoundingClientRect().height||76)+24;
+    const height=stage.offsetHeight;
+    pinned=innerWidth>=900&&height>0&&height<=innerHeight-stickyTop-24&&Boolean(window.CSS?.supports?.('position','sticky'));
+    section.classList.toggle('is-cinematic-pinned',pinned);
+    if(pinned){
+      distance=innerHeight;start=stickyTop-paddingTop;
+      section.style.setProperty('--story-height',`${height+distance+paddingTop+paddingBottom}px`);
+      section.style.setProperty('--story-sticky-top',`${stickyTop}px`);
+    }else{
+      section.style.removeProperty('--story-height');section.style.removeProperty('--story-sticky-top');
+    }
+    needsMeasure=false;
+  }
+  function tick(){
+    frame=0;
+    if(reduced.matches||document.hidden)return;
+    if(needsMeasure)measure();
+    if(pinned){
+      const progress=clamp((start-section.getBoundingClientRect().top)/distance);
+      paint(words,clamp((progress-.08)/.84));
+    }else paragraphs.forEach(paragraph=>{
+      const rect=paragraph.element.getBoundingClientRect();
+      paint(paragraph.words,clamp((innerHeight*.85-rect.top)/(rect.height+innerHeight*.5)));
+    });
+  }
+  function schedule(){if(!frame&&!reduced.matches&&!document.hidden)frame=requestAnimationFrame(tick)}
+  function refresh(){needsMeasure=true;schedule()}
+  function pause(){cancelAnimationFrame(frame);frame=0}
+  function syncPreference(){
+    pause();section.classList.toggle('is-cinematic',!reduced.matches);
+    if(reduced.matches){
+      section.classList.remove('is-cinematic-pinned');
+      section.style.removeProperty('--story-height');section.style.removeProperty('--story-sticky-top');
+      words.forEach(word=>{word.element.style.removeProperty('--story-fill');word.fill=null});
+    }else refresh();
+  }
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',refresh);
+  addEventListener('load',refresh,{once:true});
+  document.addEventListener('visibilitychange',()=>document.hidden?pause():refresh());
+  reduced.addEventListener?.('change',syncPreference);
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(refresh).observe(stage);
+  document.fonts?.ready.then(refresh);
+  syncPreference();
 }
 /* Scroll depth composes with the existing reveal, hover and showcase transforms. */
 function initParallax(){
@@ -5150,7 +5257,7 @@ function intro(){
 }
 
 /* ---------- Start ---------- */
-initParallax();initRails();initCine();initWork();enhanceFilters();initJobs();initLeaders();initExpertise();initExp5();initAgencies();initChips();initBlog();initBenefits();initNews();initCursor();initForms();initLocations();initOfficeNav();initReveal();initCounters();
+initRegionalStory();initParallax();initRails();initCine();initWork();enhanceFilters();initJobs();initLeaders();initExpertise();initExp5();initAgencies();initChips();initBlog();initBenefits();initNews();initCursor();initForms();initLocations();initOfficeNav();initReveal();initCounters();
 intro().then(()=>{heroIn();return cookieFlow()}).then(locationFlow);
 /* Scroll to a section named in the route (--s-locations) or a plain #id */
 const startSection=params.get('s')||(location.hash&&!isRouteHash(location.hash)?location.hash.slice(1):'');
