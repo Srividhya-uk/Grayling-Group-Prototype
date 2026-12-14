@@ -2267,6 +2267,73 @@ html[data-route="office"] #office-work .case-card p{color:rgba(255,255,255,.85)}
 @media(max-width:860px){.parallax-work-frame{aspect-ratio:3/2}}
 @media(prefers-reduced-motion:reduce){[data-parallax]{translate:none!important;scale:none!important}}
 
+/* Three news stories retain the approved card shape and reveal animation. */
+.news-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-s);overflow:visible;scroll-snap-type:none;padding:0;margin:0}
+.news-rail>.news-card{width:auto;min-width:0;display:flex;flex-direction:column;gap:12px;color:var(--navy)}
+.news-card .episode-media img{opacity:1}
+.news-card h3{margin:0;font-size:var(--fs-h3);font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.news-card time{font-size:var(--fs-label);color:var(--muted)}
+.news-card>p{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news .news-card h3{color:var(--yellow)}
+.news .news-card .tag-pill,.news .news-card time,.news .news-card>p{color:#fff}
+.news-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.news-card-meta>time{flex:none;margin-left:auto;text-align:right;white-space:nowrap}
+.news-tags{row-gap:6px}
+/* Hide controls and intro in previously saved WordPress news sections too. */
+.news-carousel>.rail-head,.news>.section-head>.intro{display:none}
+.news-carousel>.view-all{display:flex;width:max-content;max-width:100%;margin:var(--gap-s) 0 0 auto}
+.blog-index[data-content-kind] .blog-tools-right{display:contents}
+.blog-index[data-content-kind] .blog-search{grid-column:2;grid-row:1}
+.blog-index[data-content-kind] .blog-facets{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+.blog-index .work-card{position:relative}
+.work-card .case-card-hit{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;cursor:pointer}
+.work-card .case-card-hit:focus-visible{outline:3px solid var(--slate);outline-offset:8px}
+.page-hero:has(+[data-content-kind="work"])>.intro{display:none}
+.work-card{cursor:pointer}
+.work-card>template{display:none}
+.work-case-panel{grid-column:1/-1;padding:32px 0 48px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header) + 32px);overflow-anchor:none}
+.work-case-panel[hidden]{display:none}
+.work-case-heading{position:relative;display:block;padding-right:60px;margin-bottom:20px}
+.work-case-heading h2{margin-top:12px;font-size:clamp(1.5rem,2.3vw,2rem)!important;line-height:1.15;max-width:36ch}
+.work-case-heading>div{min-width:0;overflow-wrap:anywhere}
+.work-case-heading .tag-pill{font-size:.6875rem}
+.work-case-heading .case-close{position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--navy);cursor:pointer}
+.case-close:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+.case-close .lu{width:24px;height:24px}
+.work-case-summary{max-width:76ch;margin:0 0 28px;font-size:.9375rem;line-height:1.55;color:var(--muted)}
+.work-case-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px);row-gap:32px;align-items:start}
+.work-case-content>div,.work-case-content section{min-width:0;padding:0;overflow-wrap:anywhere}
+.work-case-content h3{margin:0 0 12px;font-size:1.0625rem;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--slate)}
+.work-case-narrative{display:grid;gap:28px}
+.work-case-narrative p{max-width:52ch;margin:0;font-size:.9375rem!important;line-height:1.6!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.work-case-impact{margin-top:28px}
+.work-case-content .case-stats{gap:20px;margin:0}
+.work-case-content .case-stats>div{min-width:0;border-top:0;padding-top:0}
+.work-case-content .case-stats span{font-size:clamp(2rem,3.5vw,3.25rem)}
+.work-case-content .case-stats p{margin:8px 0 0;font-size:.8125rem!important;line-height:1.5!important}
+.work-case-content .pull{max-width:32ch;margin:0;border:0;padding:0;background:transparent;font-size:clamp(1.375rem,2vw,1.875rem);line-height:1.25;color:var(--slate)}
+@media(max-width:1000px){.news-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.work-case-content{grid-template-columns:minmax(0,1fr)}.work-case-content .case-stats{gap:12px}.work-case-heading{padding-right:52px}}
+@media(max-width:860px){.blog-index[data-content-kind] .blog-search{grid-column:1;grid-row:auto}.work-case-heading{flex-direction:column;gap:24px}}
+@media(max-width:600px){.news-rail,.blog-index[data-content-kind] .blog-facets{grid-template-columns:minmax(0,1fr)}}
+/* Reference footer layout, using Grayling's existing colours and assets. */
+.site-footer .footer-top{display:block;min-height:130px}
+.site-footer .footer-top>nav{width:56%;margin-left:auto}
+.site-footer .footer-top nav[aria-label="Footer"] ul{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:8px 28px}
+.site-footer .footer-top nav[aria-label="Footer"] li{margin:0}
+.site-footer .footer-top a{font-size:1rem;line-height:1.5;opacity:1;color:var(--yellow)}
+.site-footer .footer-bottom{display:grid;grid-template-columns:minmax(180px,.85fr) minmax(0,2fr) auto;align-items:end;gap:32px;margin-top:72px;padding-top:0;border-top:0}
+.site-footer .footer-brand{display:block;min-width:0}
+.site-footer .brand{width:clamp(180px,16vw,260px);max-width:100%}
+.footer-legal{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;text-align:center}
+.site-footer .legal{justify-content:center;gap:6px 14px}
+.site-footer .legal a,.site-footer .legal button,.footer-legal small{font-size:.75rem;line-height:1.6}
+.site-footer .social{align-self:end;gap:14px}
+.site-footer .social a{width:30px;height:30px;border:0;border-radius:0;background:transparent}
+.site-footer .social svg{width:20px;height:20px}
+.site-footer .social a:hover{background:transparent;color:var(--yellow)}
+@media(max-width:1000px){.site-footer .footer-top>nav{width:100%}.site-footer .footer-bottom{grid-template-columns:minmax(0,1fr) auto;row-gap:32px;margin-top:48px}.footer-legal{grid-column:1/-1;grid-row:2}.site-footer .social{grid-column:2;grid-row:1}}
+@media(max-width:600px){.site-footer .footer-top{min-height:0}.site-footer .footer-top nav[aria-label="Footer"] ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:12px 24px}.site-footer .footer-bottom{grid-template-columns:minmax(0,1fr)}.site-footer .social{grid-column:1;grid-row:2}.footer-legal{grid-row:3;align-items:flex-start;text-align:left}.site-footer .legal{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -2373,32 +2440,32 @@ html[data-route="office"] #office-work .case-card p{color:rgba(255,255,255,.85)}
       <div class="work-middle">
         <ol class="work-rows"><li class="work-row is-focus" data-index="0">
           <div class="work-row-text"><h3>Sparking a National Conversation on Pensions</h3><p class="work-row-meta">CDR · My Pension Expert</p></div>
-          <a class="work-pair" href="#page-case--id-my-pension-expert" tabindex="-1" aria-hidden="true" data-cursor="View">
+          <a class="work-pair" href="#page-work--case-my-pension-expert" tabindex="-1" aria-hidden="true" data-cursor="View">
             <img src="assets/images/2026-10-case-study_my-pension-expertxCDRxGrayling.jpg" alt="" loading="lazy" decoding="async"><img data-asset="17.jpg" alt="" loading="lazy" decoding="async">
           </a>
-          <div class="work-row-summary"><p>The One Million More campaign brought pensions into public view and encouraged people to take charge of their retirement plans.</p><a class="text-link" href="#page-case--id-my-pension-expert">Read more<span class="sr-only"> about Sparking a National Conversation on Pensions</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
+          <div class="work-row-summary"><p>The One Million More campaign brought pensions into public view and encouraged people to take charge of their retirement plans.</p><a class="text-link" href="#page-work--case-my-pension-expert">Read more<span class="sr-only"> about Sparking a National Conversation on Pensions</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
         </li><li class="work-row" data-index="1">
           <div class="work-row-text"><h3>Currys’ Mind the Grab: Drawing the Line on Phone Theft</h3><p class="work-row-meta">Red Consultancy · Currys</p></div>
-          <a class="work-pair" href="#page-case--id-currys" tabindex="-1" aria-hidden="true" data-cursor="View">
+          <a class="work-pair" href="#page-work--case-currys" tabindex="-1" aria-hidden="true" data-cursor="View">
             <img src="assets/images/2026-10-case-study_currysxRED.jpg" alt="" loading="lazy" decoding="async"><img data-asset="13.jpg" alt="" loading="lazy" decoding="async">
           </a>
-          <div class="work-row-summary"><p>A purple line on Oxford Street showed how stepping back from the kerb can help shoppers avoid phone theft.</p><a class="text-link" href="#page-case--id-currys">Read more<span class="sr-only"> about Currys’ Mind the Grab: Drawing the Line on Phone Theft</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
+          <div class="work-row-summary"><p>A purple line on Oxford Street showed how stepping back from the kerb can help shoppers avoid phone theft.</p><a class="text-link" href="#page-work--case-currys">Read more<span class="sr-only"> about Currys’ Mind the Grab: Drawing the Line on Phone Theft</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
         </li><li class="work-row" data-index="2">
           <div class="work-row-text"><h3>Giving Gen Z Crew a Voice</h3><p class="work-row-meta">Red Consultancy · McDonald’s</p></div>
-          <a class="work-pair" href="#page-case--id-mcdonald-s" tabindex="-1" aria-hidden="true" data-cursor="View">
+          <a class="work-pair" href="#page-work--case-mcdonald-s" tabindex="-1" aria-hidden="true" data-cursor="View">
             <img src="assets/images/2026-10-case-study_mcdonaldsxRED.jpg" alt="" loading="lazy" decoding="async"><img data-asset="12.jpg" alt="" loading="lazy" decoding="async">
           </a>
-          <div class="work-row-summary"><p>McDonald’s crew members made an internal TV series for their colleagues, reaching tens of thousands of younger staff across the UK.</p><a class="text-link" href="#page-case--id-mcdonald-s">Read more<span class="sr-only"> about Giving Gen Z Crew a Voice</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
+          <div class="work-row-summary"><p>McDonald’s crew members made an internal TV series for their colleagues, reaching tens of thousands of younger staff across the UK.</p><a class="text-link" href="#page-work--case-mcdonald-s">Read more<span class="sr-only"> about Giving Gen Z Crew a Voice</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
         </li><li class="work-row" data-index="3">
           <div class="work-row-text"><h3>Transport investment for Birmingham’s Sports Quarter</h3><p class="work-row-meta">Grayling · Knighthead Capital &amp; Birmingham City FC</p></div>
-          <a class="work-pair" href="#page-case--id-knighthead-capital-birmingham-city-fc" tabindex="-1" aria-hidden="true" data-cursor="View">
+          <a class="work-pair" href="#page-work--case-knighthead-capital-birmingham-city-fc" tabindex="-1" aria-hidden="true" data-cursor="View">
             <img src="assets/images/2026-10-case-study_BCFCxGrayling.jpg" alt="" loading="lazy" decoding="async"><img data-asset="15.jpg" alt="" loading="lazy" decoding="async">
           </a>
-          <div class="work-row-summary"><p>An advocacy campaign secured £400 million in government support for local transport improvements.</p><a class="text-link" href="#page-case--id-knighthead-capital-birmingham-city-fc">Read more<span class="sr-only"> about Transport investment for Birmingham’s Sports Quarter</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
+          <div class="work-row-summary"><p>An advocacy campaign secured £400 million in government support for local transport improvements.</p><a class="text-link" href="#page-work--case-knighthead-capital-birmingham-city-fc">Read more<span class="sr-only"> about Transport investment for Birmingham’s Sports Quarter</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
         </li></ol>
       </div>
       <div class="work-side work-right">
-        <div class="work-focus-summary" aria-hidden="true"><p class="work-focus-meta">CDR · My Pension Expert</p><p>The One Million More campaign brought pensions into public view and encouraged people to take charge of their retirement plans.</p><a class="text-link" href="#page-case--id-my-pension-expert" tabindex="-1">Read more<span class="sr-only"> about Sparking a National Conversation on Pensions</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
+        <div class="work-focus-summary" aria-hidden="true"><p class="work-focus-meta">CDR · My Pension Expert</p><p>The One Million More campaign brought pensions into public view and encouraged people to take charge of their retirement plans.</p><a class="text-link" href="#page-work--case-my-pension-expert" tabindex="-1">Read more<span class="sr-only"> about Sparking a National Conversation on Pensions</span><svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a></div>
       </div>
     </div>
   </section><section class="section agencies ag3" id="agencies" aria-labelledby="agencies-title">
@@ -2501,25 +2568,21 @@ html[data-route="office"] #office-work .case-card p{color:rgba(255,255,255,.85)}
           <img class="leader-thumb" data-asset="lead/paul-taaffe.png" alt="" loading="lazy"><span class="leader-n">Paul Taaffe<small class="leader-r">Global Senior Counsel, London</small></span><span class="leader-agency">Global Senior Counsel</span></button></li></ul>
     </div>
   </section><section class="section news" id="news" aria-labelledby="news-title">
-    <div class="section-head" data-reveal=""><h2 id="news-title">News &amp; views</h2><p class="intro">Insights, reports and podcasts from across Grayling Group.</p></div>
-    <ul class="news-list"><li data-reveal=""><a class="news-item" href="#page-news--id-creating-advantage-uncertain-world" data-cursor="Read">
-      <span class="news-type">Insights</span><h3>Creating Advantage in an Uncertain World</h3><time>2025</time>
-      <span class="news-preview" aria-hidden="true"><img data-asset="4.jpg" alt="" loading="lazy"></span></a></li><li data-reveal=""><a class="news-item" href="#page-news--id-creating-advantage-brand-inertia" data-cursor="Read">
-      <span class="news-type">Reports</span><h3>Creating Advantage in the Age of Brand Inertia</h3><time>2024</time>
-      <span class="news-preview" aria-hidden="true"><img data-asset="3.jpg" alt="" loading="lazy"></span></a></li><li data-reveal=""><a class="news-item" href="#page-news--id-creating-advantage-2024" data-cursor="Read">
-      <span class="news-type">Reports</span><h3>Creating Advantage 2024</h3><time>2024</time>
-      <span class="news-preview" aria-hidden="true"><img data-asset="2.jpg" alt="" loading="lazy"></span></a></li></ul>
-    <a class="view-all" href="#page-news">View all<svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a>
+    <div class="section-head" data-reveal><h2 id="news-title">News &amp; views</h2></div>
+    <div class="news-carousel" data-news-carousel aria-label="Latest news and views" data-reveal>
+      <div class="news-rail"><a class="episode news-card" href="#page-news--id-creating-advantage-uncertain-world" data-news-key="creating-advantage-uncertain-world" data-cursor="Read"><span class="episode-media"><img src="assets/images/3ec7789f07a3.jpg" alt="" loading="lazy" decoding="async"></span><div class="news-card-meta"><span class="tag-row news-tags" aria-label="Category and region"><span class="tag-pill">Insight</span><span class="tag-pill">Global</span></span><time>2025</time></div><h3>Creating Advantage in an Uncertain World</h3></a><a class="episode news-card" href="#page-news--id-creating-advantage-brand-inertia" data-news-key="creating-advantage-brand-inertia" data-cursor="Read"><span class="episode-media"><img src="assets/images/678350e693a3.jpg" alt="" loading="lazy" decoding="async"></span><div class="news-card-meta"><span class="tag-row news-tags" aria-label="Category and region"><span class="tag-pill">Report</span><span class="tag-pill">Global</span></span><time>2024</time></div><h3>Creating Advantage in the Age of Brand Inertia</h3></a><a class="episode news-card" href="#page-news--id-creating-advantage-2024" data-news-key="creating-advantage-2024" data-cursor="Read"><span class="episode-media"><img src="assets/images/40f20e78cbcd.jpg" alt="" loading="lazy" decoding="async"></span><div class="news-card-meta"><span class="tag-row news-tags" aria-label="Category and region"><span class="tag-pill">Report</span><span class="tag-pill">Global</span></span><time>2024</time></div><h3>Creating Advantage 2024</h3></a></div>
+      <a class="view-all" href="#page-news">View all news & views<svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="lu-head" d="m12 5 7 7-7 7"/></svg></a>
+    </div>
     <div class="podcast" id="podcast" aria-labelledby="podcast-title">
-      <div class="rail-head" data-reveal=""><div><h3 id="podcast-title">Grayling Media Podcast</h3></div><div class="rail-controls"><button class="rail-btn" type="button" data-rail-prev="" aria-label="Previous episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="rail-btn" type="button" data-rail-next="" aria-label="Next episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div>
+      <div class="rail-head" data-reveal><div><h3 id="podcast-title">Grayling Media Podcast</h3></div><div class="rail-controls"><button class="rail-btn" type="button" data-rail-prev aria-label="Previous episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rail-btn" type="button" data-rail-next aria-label="Next episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
       <div class="rail podcast-rail" tabindex="0" aria-label="Podcast episodes, scroll sideways"><a class="episode" href="#page-news--id-the-new-media-era--type-podcast" data-cursor="Listen">
-        <span class="episode-media"><img data-asset="13.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"></path></svg></span></span>
+        <span class="episode-media"><img src="assets/images/b1349e2fe36f.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"/></svg></span></span>
         <span class="episode-meta">January 2025 · 34 min</span><h4>The New Media Era</h4></a><a class="episode" href="#page-news--id-reputation-fragmented-media--type-podcast" data-cursor="Listen">
-        <span class="episode-media"><img data-asset="14.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"></path></svg></span></span>
+        <span class="episode-media"><img src="assets/images/7f93fb0fa629.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"/></svg></span></span>
         <span class="episode-meta">March 2025 · 29 min</span><h4>Reputation in a fragmented media world</h4></a><a class="episode" href="#page-news--id-what-policymakers-read--type-podcast" data-cursor="Listen">
-        <span class="episode-media"><img data-asset="15.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"></path></svg></span></span>
+        <span class="episode-media"><img src="assets/images/128c2e9c3327.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"/></svg></span></span>
         <span class="episode-meta">May 2025 · 31 min</span><h4>What policymakers read now</h4></a></div>
-      <a class="view-all" href="#page-news--type-podcast">View all podcasts<svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a>
+      <a class="view-all" href="#page-news--type-podcast">View all podcasts<svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="lu-head" d="m12 5 7 7-7 7"/></svg></a>
     </div>
   </section><section class="section careers" id="careers" aria-labelledby="opps-title">
     <div class="opportunities" id="opportunities" aria-labelledby="opps-title">
@@ -2605,15 +2668,13 @@ html[data-route="office"] #office-work .case-card p{color:rgba(255,255,255,.85)}
     </div>
   </section></main>
 <footer class="site-footer" id="site-footer"><div class="footer-top">
-    <div class="footer-brand"><a class="brand" href="#home" aria-label="Grayling Group, Global home"><span class="group-logo" data-group-logo=""></span></a>
-      <ul class="social"><li><a href="https://www.linkedin.com/company/grayling" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"></path></svg></a></li><li><a href="https://www.instagram.com/graylingcomms/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="fill" cx="17.3" cy="6.7" r="1.1"></circle></svg></a></li><li><a href="https://twitter.com/GraylingPR" target="_blank" rel="noopener" aria-label="X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></a></li></ul></div>
-    <nav aria-label="Footer"><h2>Explore</h2><ul><li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#work">Our work</a></li><li><a href="#agencies">Agencies</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#news">News &amp; views</a></li><li><a href="#careers">Careers</a></li><li><a href="#locations">Locations</a></li><li><a href="#contact">Get in touch</a></li></ul></nav>
-    <nav aria-label="Our agencies"><h2>Agencies</h2><ul><li><a href="https://grayling.com/" target="_blank" rel="noopener">Grayling<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://cdrconsultancy.com/" target="_blank" rel="noopener">CDR<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://cffcommunications.nl/en/cff-home-en/" target="_blank" rel="noopener">CFF<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://www.cirkle.com/" target="_blank" rel="noopener">Cirkle<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://www.redconsultancy.com/" target="_blank" rel="noopener">Red Consultancy<span class="sr-only"> (opens in a new tab)</span></a></li></ul></nav>
+    <nav aria-label="Footer"><ul><li><a href="#about">About</a></li><li><a href="#work">Our work</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#news">News &amp; views</a></li><li><a href="#careers">Careers</a></li><li><a href="#locations">Locations</a></li><li><a href="#contact">Get in touch</a></li></ul></nav>
   </div>
   <div class="footer-bottom">
-    <small>© 2026 Grayling Group</small>
-    <ul class="legal"><li><a href="https://grayling.com/terms-and-conditions/" target="_blank" rel="noopener">Terms</a></li><li><a href="https://grayling.com/privacy-policy/" target="_blank" rel="noopener">Privacy</a></li><li><a href="https://grayling.com/ethics/" target="_blank" rel="noopener">Ethics</a></li><li><a href="https://inizio.com/content/uploads/2026/03/FY25-Inizio-Modern-Slavery-Statement-Signed-1.pdf" target="_blank" rel="noopener">Modern Slavery Act</a></li><li><a href="https://grayling.com/data-privacy-framework-policy/" target="_blank" rel="noopener">Data Privacy Framework</a></li><li><a href="#page-sitemap">Sitemap</a></li><li><button type="button" data-cookie-settings="">Cookie settings</button></li></ul>
-
+    <div class="footer-brand"><a class="brand" href="#home" aria-label="Grayling Group, Global home"><span class="group-logo" data-group-logo></span></a></div>
+    <div class="footer-legal"><small>© 2026 Grayling Group</small>
+      <ul class="legal"><li><a href="https://grayling.com/terms-and-conditions/" target="_blank" rel="noopener">Terms</a></li><li><a href="https://grayling.com/privacy-policy/" target="_blank" rel="noopener">Privacy</a></li><li><a href="https://grayling.com/ethics/" target="_blank" rel="noopener">Ethics</a></li><li><a href="https://inizio.com/content/uploads/2026/03/FY25-Inizio-Modern-Slavery-Statement-Signed-1.pdf" target="_blank" rel="noopener">Modern Slavery Act</a></li><li><a href="https://grayling.com/data-privacy-framework-policy/" target="_blank" rel="noopener">Data Privacy Framework</a></li><li><a href="#page-sitemap">Sitemap</a></li><li><button type="button" data-cookie-settings>Cookie settings</button></li></ul></div>
+    <ul class="social"><li><a href="https://www.linkedin.com/company/grayling" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a></li><li><a href="https://www.instagram.com/graylingcomms/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.3" cy="6.7" r="1.1"/></svg></a></li><li><a href="https://twitter.com/GraylingPR" target="_blank" rel="noopener" aria-label="X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></a></li></ul>
   </div></footer>
 
 <div class="banner cookie-banner" id="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
@@ -3574,8 +3635,8 @@ const ROUTE_KEYS=['home','region','location','page'];
 const decodeRoute=h=>{h=String(h||'').replace(/^#/,'');if(!h)return null;const parts=h.split('--');const first=parts[0].split('-')[0];
   if(!ROUTE_KEYS.includes(first))return null;const out={};
   parts.forEach(pt=>{const i=pt.indexOf('-');const k=i<0?pt:pt.slice(0,i),v=i<0?'':pt.slice(i+1);out[k==='location'?'office':k]=v});return out};
-const encodeRoute=o=>'#'+[o.office!=null?`location-${o.office}`:o.page!=null?(o.region?`region-${o.region}--page-${o.page}`:`page-${o.page}`):o.region!=null?`region-${o.region}`:'home',
-  ...['id','type','q','lang','s'].filter(k=>o[k]).map(k=>`${k}-${slugify(o[k])}`)].join('--');
+const encodeRoute=o=>'#'+[o.office!=null?`location-${o.office}${o.page?'--page-'+o.page:''}`:o.page!=null?(o.region?`region-${o.region}--page-${o.page}`:`page-${o.page}`):o.region!=null?`region-${o.region}`:'home',
+  ...['id','type','q','lang','s','case'].filter(k=>o[k]).map(k=>`${k}-${slugify(o[k])}`)].join('--');
 const isRouteHash=h=>!!decodeRoute(h);
 const hashRoute=()=>decodeRoute(location.hash);
 const params=new URLSearchParams(location.search);
@@ -3658,12 +3719,14 @@ const T=key=>translation?.[key]??site[key];
 const regionQuery=activeRegion?`region=${activeRegion.key}&`:'';
 const pageHref=(page,id,extra='')=>activeRegion&&(page==='expertise'||page==='service')
   ?encodeRoute({region:activeRegion.key,lang:route.lang,s:'expertise'})
-  :encodeRoute({region:activeRegion?.key,page,id,...Object.fromEntries(new URLSearchParams(extra))});
+  :encodeRoute({region:activeRegion?.key,page:page==='case'?'work':page,...(page==='case'?{case:id}:{id}),...Object.fromEntries(new URLSearchParams(extra))});
 const officeHref=o=>encodeRoute({office:o.slug});
+const officeWorkHref=(office,slug)=>encodeRoute({office:office.slug,page:'work',case:slug});
 const regionHref=key=>encodeRoute({region:key});
 const globalHref='#home';
 const sectionHref=(base,id)=>`${base}--s-${id}`;
-const homeHref=activeRegion?regionHref(activeRegion.key):globalHref;
+const isOfficeWork=!!activeOffice&&['work','case'].includes(route.page);
+const homeHref=isOfficeWork?officeHref(activeOffice):activeRegion?regionHref(activeRegion.key):globalHref;
 
 function fallbackSite(region){
   /* Regions without a full site config reuse Global design and copy, plus their own regional content */
@@ -3697,6 +3760,7 @@ const lu=(name,paths)=>`<svg class="lu lu-${name}" viewBox="0 0 24 24" aria-hidd
 const LU={
   arrowRight:lu('arrow-right','<path d="M5 12h14"/><path class="lu-head" d="m12 5 7 7-7 7"/>'),
   arrowDown:lu('arrow-down','<path d="M12 5v14"/><path class="lu-head" d="m19 12-7 7-7-7"/>'),
+  arrowUp:lu('arrow-up','<path d="M12 19V5"/><path class="lu-head" d="m5 12 7-7 7 7"/>'),
   arrowUpRight:lu('arrow-up-right','<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'),
   chevronLeft:lu('chevron-left','<path d="m15 18-6-6 6-6"/>'),
   send:lu('send','<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>')
@@ -3852,12 +3916,13 @@ function leadershipSection(){
 }
 function newsSection(){
   if(!site.news?.length&&!site.podcast)return '';
+  const stories=allNews().filter(item=>item.type!=='Podcast'&&(!activeRegion||item.regions.includes(activeRegion.key))).slice(0,3);
   return `<section class="section news" id="news" aria-labelledby="news-title">
-    <div class="section-head" data-reveal><h2 id="news-title">News &amp; views</h2><p class="intro">Insights, reports and podcasts from across Grayling Group.</p></div>
-    <ul class="news-list">${site.news.map(n=>`<li data-reveal><a class="news-item" href="${pageHref('news',n.slug)}" data-cursor="Read">
-      <span class="news-type">${esc(n.type)}</span><h3>${esc(n.title)}</h3><time>${esc(n.date)}</time>
-      <span class="news-preview" aria-hidden="true"><img src="${esc(n.image)}" alt="" loading="lazy"></span></a></li>`).join('')}</ul>
-    ${viewAll(pageHref('news'),'View all')}
+    <div class="section-head" data-reveal><h2 id="news-title">News &amp; views</h2></div>
+    <div class="news-carousel" data-news-carousel aria-label="Latest news and views" data-reveal>
+      <div class="news-rail">${stories.map(newsPreviewCard).join('')}</div>
+      ${viewAll(pageHref('news'),'View all news & views')}
+    </div>
     ${site.podcast?.episodes?.length?`<div class="podcast" id="podcast" aria-labelledby="podcast-title">
       <div class="rail-head" data-reveal><div><h3 id="podcast-title">${esc(site.podcast.name)}</h3></div>${railControls('episodes')}</div>
       <div class="rail podcast-rail" tabindex="0" aria-label="Podcast episodes, scroll sideways">${site.podcast.episodes.map(e=>`<a class="episode" href="${pageHref('news',e.slug,'&type=podcast')}" data-cursor="Listen">
@@ -3955,6 +4020,14 @@ const REGION_SHAPES={
   'apac':{countries:['China','Taiwan','Japan','Malaysia'],box:[72,150,-2,55]}
 };
 const MAP_COUNTRY={'United States':'United States of America','Czech Republic':'Czechia'};
+function mapPointInPolygon(points,x,y){
+  let inside=false;
+  for(let i=0,j=points.length-1;i<points.length;j=i++){
+    const [xi,yi]=points[i],[xj,yj]=points[j];
+    if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;
+  }
+  return inside;
+}
 function flatMap(key){
   const RAD=Math.PI/180,X=lon=>500+148*lon*RAD,Y=lat=>302-148*Math.log(Math.tan(Math.PI/4+lat*RAD/2));
   const LON=x=>(x-500)/148/RAD,LAT=y=>(2*Math.atan(Math.exp((302-y)/148))-Math.PI/2)/RAD;
@@ -3965,15 +4038,14 @@ function flatMap(key){
   const shapes=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const [n,d] of worldCountries){if(!cfg.countries.includes(n))continue;
     for(const sub of d.split(/(?=M)/)){const nums=sub.match(/-?\d+(\.\d+)?/g);if(!nums)continue;
-      let sx0=1e9,sy0=1e9,sx1=-1e9,sy1=-1e9;for(let i=0;i<nums.length-1;i+=2){const x=+nums[i],y=+nums[i+1];sx0=Math.min(sx0,x);sx1=Math.max(sx1,x);sy0=Math.min(sy0,y);sy1=Math.max(sy1,y)}
+      const points=[];let sx0=1e9,sy0=1e9,sx1=-1e9,sy1=-1e9;for(let i=0;i<nums.length-1;i+=2){const x=+nums[i],y=+nums[i+1];points.push([x,y]);sx0=Math.min(sx0,x);sx1=Math.max(sx1,x);sy0=Math.min(sy0,y);sy1=Math.max(sy1,y)}
       const lon=LON((sx0+sx1)/2),lat=LAT((sy0+sy1)/2);if(lon<b0||lon>b1||lat<b2||lat>b3)continue;
-      shapes.push({n,d:sub});x0=Math.min(x0,sx0);x1=Math.max(x1,sx1);y0=Math.min(y0,sy0);y1=Math.max(y1,sy1)}}
+      shapes.push({n,points,bounds:[sx0,sy0,sx1,sy1]});x0=Math.min(x0,sx0);x1=Math.max(x1,sx1);y0=Math.min(y0,sy0);y1=Math.max(y1,sy1)}}
   let w=x1-x0,h=y1-y0;const pad=Math.max(w,h)*.04;x0-=pad;y0-=pad;w+=pad*2;h+=pad*2;
   /* dots on a regular grid, drawn only where the grid point falls on land, so every dot is whole */
   const step=Math.max(w,h)/100,r=step*.3;let dots='';
-  try{const ctx=document.createElement('canvas').getContext('2d');const paths=shapes.map(s=>({lit:lit.has(s.n),p:new Path2D(s.d)}));
-    for(let y=y0+step/2;y<y0+h;y+=step)for(let x=x0+step/2;x<x0+w;x+=step){const hit=paths.find(s=>ctx.isPointInPath(s.p,x,y));
-      if(hit)dots+=`<circle class="${hit.lit?'is-lit':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}"/>`}}catch(e){}
+  for(let y=y0+step/2;y<y0+h;y+=step)for(let x=x0+step/2;x<x0+w;x+=step){const hit=shapes.find(s=>x>=s.bounds[0]&&x<=s.bounds[2]&&y>=s.bounds[1]&&y<=s.bounds[3]&&mapPointInPolygon(s.points,x,y));
+    if(hit)dots+=`<circle class="${lit.has(hit.n)?'is-lit':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}"/>`}
   const cities=[...new Set(list.map(o=>o.city))];
   const pins=cities.map((c,i)=>{const co=cityCoordinates[c];if(!co)return '';const here=sortOffices(list.filter(o=>o.city===c));
     const left=((X(co[0])-x0)/w*100).toFixed(2),top=((Y(co[1])-y0)/h*100).toFixed(2);
@@ -4041,6 +4113,10 @@ function siteMain(){
 }
 
 /* ---------- Office page ---------- */
+function officeCaseCards(office){
+  const titles=[...(office.cases||[]),...dummyPick(office.slug+'-cases',DUMMY.cases,2)].slice(0,2);
+  return titles.map((title,index)=>({title,slug:slugify(title),real:index<(office.cases||[]).length,image:stockFor(office.slug+title)}));
+}
 function officeMain(o){
   /* Office page per the architecture diagram: header image, welcome, local leadership team,
      two local case studies, contact and address from the shared office record, group navigation */
@@ -4050,8 +4126,7 @@ function officeMain(o){
   const sameCity=sortOffices(offices.filter(x=>x.city===o.city&&x.id!==o.id));
   const leaders=(o.leaders?.length?o.leaders.map(([name,role])=>{const g=findLeader(name);return g?{...g,role,agency:null}:{name,role}})
     :dummyPick(o.slug,DUMMY.people,3).map((n,i)=>({name:n,role:DUMMY.roles[i]}))).map(withPhoto);
-  const titles=[...(o.cases||[]),...dummyPick(o.slug+'-cases',DUMMY.cases,2)].slice(0,2);
-  const cases=titles.map((t,i)=>({title:t,real:i<(o.cases||[]).length,image:stockFor(o.slug+t)}));
+  const cases=officeCaseCards(o);
   const image=LOCAL_OFFICE_PHOTOS[o.image]||o.image||stockFor(o.slug);
   const sections=[['office-leadership','Leadership'],['office-work','Our work'],['office-contact','Contact'],['office-offices','Offices']];
   /* Other offices in the same region (one entry per city; a city with several agencies opens its first office) */
@@ -4071,7 +4146,7 @@ function officeMain(o){
   <nav class="office-nav" aria-label="On this page"><ul>${sections.map(([id,t])=>`<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav>
   <div class="office-chapters">
     <section id="office-leadership" class="chapter"><h2>Leadership in ${esc(o.city)}</h2><div data-reveal><div class="office-people">${leaders.map(p=>personCard(p)).join('')}</div></div></section>
-    <section id="office-work" class="chapter"><h2>Our work in ${esc(o.city)}</h2><div data-reveal><div class="office-cases">${cases.map(c=>`<a class="case-card" href="${pageHref('case',slugify(c.title))}">
+    <section id="office-work" class="chapter"><h2>Our work in ${esc(o.city)}</h2><div data-reveal><div class="office-cases">${cases.map(c=>`<a class="case-card" href="${officeWorkHref(o,c.slug)}">
         <span class="case-media"><img src="${esc(c.image)}" alt="" loading="lazy" decoding="async"></span>
         <span class="case-meta">${esc(o.name)} · ${esc(o.city)}</span><h3>${esc(c.title)}</h3>
         ${c.real?'':'<p>Placeholder case study. Replace with a short summary of the challenge, approach and result.</p>'}</a>`).join('')}</div></div></section>
@@ -4101,24 +4176,24 @@ const PH='<span class="ph-tag">Placeholder copy</span>';
 const LOREM=['Grayling Group brings together specialist agencies that share one purpose: helping organisations build trust and influence with the audiences that matter most.',
   'Our teams combine local insight with international reach, so every programme is grounded in the market it serves and connected to a wider group of experts.',
   'We work across corporate reputation, brand, public affairs, digital and crisis, using data and creativity to turn complex issues into clear, credible stories.'];
-const crumbs=(items)=>`<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${homeHref}">${activeRegion?esc(activeRegion.name):'Home'}</a></li>${items.map(([t,h])=>h?`<li><a href="${h}">${esc(t)}</a></li>`:`<li aria-current="page">${esc(t)}</li>`).join('')}</ol></nav>`;
+const crumbs=(items)=>`<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${homeHref}">${isOfficeWork?esc(activeOffice.name+' '+activeOffice.city):activeRegion?esc(activeRegion.name):'Home'}</a></li>${items.map(([t,h])=>h?`<li><a href="${h}">${esc(t)}</a></li>`:`<li aria-current="page">${esc(t)}</li>`).join('')}</ol>${isOfficeWork?`<a class="crumb-back" href="${sectionHref(homeHref,'office-work')}">${LU.chevronLeft}Back to ${esc(activeOffice.city)}</a>`:''}</nav>`;
 const pageHero=(trail,title,intro,extra='')=>`<section class="page-hero" aria-labelledby="page-title">${crumbs(trail)}
   <h1 id="page-title">${esc(title)}</h1>${intro?`<p class="intro">${esc(intro)}</p>`:''}${extra}</section>`;
 /* Prototype filter metadata, kept separate from the existing page copy. */
 const CONTENT_FACETS={
   work:{
-    'my-pension-expert':{sectors:['Financial services'],expertise:['corporate-affairs']},
-    'currys':{sectors:['Retail','Technology'],expertise:['brand-communications','social-digital']},
-    'mcdonald-s':{sectors:['Food & drink'],expertise:['corporate-affairs']},
-    'knighthead-capital-birmingham-city-fc':{sectors:['Sport & leisure','Transport & infrastructure'],expertise:['public-affairs','corporate-affairs']},
-    'yoplait':{sectors:['Food & drink','Health & wellbeing'],expertise:['brand-communications','social-digital']},
-    'accell-group':{sectors:['Transport & infrastructure'],expertise:['corporate-affairs']},
-    'birds-eye':{sectors:['Food & drink'],expertise:['brand-communications','social-digital']},
-    'greene-king':{sectors:['Hospitality & leisure'],expertise:['brand-communications']},
-    'lumo':{sectors:['Transport & infrastructure'],expertise:['brand-communications','corporate-affairs']},
-    'goethe-institut':{sectors:['Education & culture'],expertise:['brand-communications','social-digital']},
-    'htc':{sectors:['Technology'],expertise:['brand-communications','social-digital']},
-    'grindr':{sectors:['Technology','Health & wellbeing'],expertise:['brand-communications']}
+    'my-pension-expert':{sectors:['Financial communications','Financial services'],expertise:['corporate-affairs'],regions:['uk'],countries:['United Kingdom']},
+    'currys':{sectors:['Consumer communications','Retail','Technology'],expertise:['brand-communications'],regions:['uk'],countries:['United Kingdom']},
+    'mcdonald-s':{sectors:['Employee engagement','Food & drink'],expertise:['corporate-affairs','social-digital'],regions:['uk'],countries:['United Kingdom']},
+    'knighthead-capital-birmingham-city-fc':{sectors:['Sport & leisure','Transport & infrastructure'],expertise:['public-affairs'],regions:['uk'],countries:['United Kingdom']},
+    'yoplait':{sectors:['Consumer communications','Food & drink','Health & wellbeing'],expertise:['brand-communications'],regions:['uk'],countries:['United Kingdom']},
+    'accell-group':{sectors:['Financial communications','Transport & infrastructure'],expertise:['corporate-affairs'],regions:['europe-middle-east'],countries:['Netherlands']},
+    'birds-eye':{sectors:['Consumer communications','Food & drink'],expertise:['brand-communications','social-digital'],regions:['uk'],countries:['United Kingdom']},
+    'greene-king':{sectors:['Consumer communications','Hospitality & leisure'],expertise:['brand-communications'],regions:['uk'],countries:['United Kingdom']},
+    'lumo':{sectors:['Consumer communications','Transport & infrastructure'],expertise:['brand-communications'],regions:['uk'],countries:['United Kingdom']},
+    'goethe-institut':{sectors:['Consumer communications','Education & culture'],expertise:['brand-communications','social-digital'],regions:['europe-middle-east'],countries:['Poland']},
+    'htc':{sectors:['Consumer communications','Technology'],expertise:['brand-communications','social-digital'],regions:['apac'],countries:['Singapore']},
+    'grindr':{sectors:['Consumer communications','Technology','Health & wellbeing'],expertise:['brand-communications'],regions:['uk'],countries:['United Kingdom']}
   },
   news:{
     'creating-advantage-uncertain-world':{sectors:['Cross-sector'],expertise:['data-research']},
@@ -4135,8 +4210,30 @@ const CONTENT_FACETS={
   }
 };
 const contentFacetsFor=(kind,slug)=>CONTENT_FACETS[kind]?.[slug]||{sectors:['Cross-sector'],expertise:[]};
-const allNews=()=>{const n=[...(sites.global.news||[]),...(sites.uk?.news||[])],p=[...(sites.global.podcast?.episodes||[]),...(sites.uk?.podcast?.episodes||[])];
-  const seen=new Set();return [...n.map(x=>({...x})),...p.map(x=>({...x,type:'Podcast'}))].filter(x=>!seen.has(x.slug)&&seen.add(x.slug)).map(n=>({...n,...contentFacetsFor('news',n.slug)}))};
+const NEWS_REGIONS={global:'Global',uk:'UK',apac:'APAC','europe-middle-east':'Europe','north-america':'North America'};
+const countriesForRegion=key=>[...new Set(offices.filter(office=>office.regionKey===key).map(office=>office.country))].sort();
+/* Local examples keep each country usable until approved office stories are supplied. */
+const regionalDummyContent=(kind,region)=>offices.filter(office=>!region||office.regionKey===region).map(office=>({
+  slug:`example-${kind}-${office.slug}`,office:office.slug,regionalDummy:office.regionKey,
+  title:kind==='work'?`Example: building local trust in ${office.city}`:`Example: perspectives from ${office.city}`,
+  image:LOCAL_OFFICE_PHOTOS[office.image]||office.image||stockFor(office.slug),
+  client:`Example client · ${office.city}`,agency:office.name,category:'Consumer communications',
+  summary:`Example content for ${office.name} ${office.city}, ${office.country}. The team combines local insight and communications expertise to help an organisation build relationships with its audiences. This fictional example can be replaced with an approved local story.`,
+  type:'Insights',categories:['Insights'],date:'2026',length:'5 min read',
+  regions:[office.regionKey],countries:[office.country],sectors:['Cross-sector'],expertise:['corporate-affairs']
+}));
+const newsCategoryLabel=category=>({Insights:'Insight',Reports:'Report',Blogs:'Blog'})[category]||category;
+const allNews=()=>{
+  const seen=new Map();
+  for(const kind of ['news','podcast'])for(const [key,source] of [['global',sites.global],['uk',sites.uk]]){
+    const entries=kind==='news'?(source.news||[]):(source.podcast?.episodes||[]).map(item=>({...item,type:'Podcast'}));
+    for(const entry of entries){
+      if(seen.has(entry.slug)){const existing=seen.get(entry.slug);if(!existing.regions.includes(key))existing.regions.push(key);if(key==='uk'&&!existing.countries.includes('United Kingdom'))existing.countries.push('United Kingdom');continue}
+      seen.set(entry.slug,{...entry,...contentFacetsFor('news',entry.slug),categories:[entry.type,...(entry.slug==='sunday-times-best-places-to-work-2026'?['People']:[])],regions:[key],countries:key==='uk'?['United Kingdom']:[]});
+    }
+  }
+  return [...seen.values()];
+};
 const internalWork=()=>{const seen=new Set();return allWork.filter(w=>w.internal&&!seen.has(w.slug)&&seen.add(w.slug))};
 const ctaBand=(title,text,href,btn)=>`<section class="section page-cta"><div><h2>${esc(title)}</h2><p>${esc(text)}</p></div><a class="pill-button" href="${href}">${esc(btn)}${LU.arrowRight}</a></section>`;
 const prose=(paras)=>`<div class="prose">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
@@ -4145,22 +4242,25 @@ const prose=(paras)=>`<div class="prose">${paras.map(p=>`<p>${esc(p)}</p>`).join
 const READ=['4 min read','6 min read','3 min read','5 min read','7 min read'];
 const EXCERPT='A short summary of the piece goes here, explaining the key insight and why it matters for communicators and leaders.';
 const tagPills=(tags)=>`<span class="tag-row">${tags.filter(Boolean).map(t=>`<span class="tag-pill">${esc(t)}</span>`).join('')}</span>`;
+const newsTags=item=>tagPills([...item.categories.map(newsCategoryLabel),...item.regions.map(key=>NEWS_REGIONS[key]||key)]).replace('class="tag-row"','class="tag-row news-tags" aria-label="Category and region"');
 const newsHref=n=>pageHref('news',n.slug,n.type==='Podcast'?'&type=podcast':'');
-function blogCard({href,image,tags,title,excerpt,meta,search='',sectors=[],expertise=[]}){
-  return `<a class="blog-card" href="${href}" data-search="${esc(search.toLowerCase())}" data-chip-item="${esc(tags[0]||'')}" data-sectors="${esc(JSON.stringify(sectors))}" data-expertise="${esc(JSON.stringify(expertise))}">
+const newsPreviewCard=item=>`<a class="episode news-card" href="${newsHref(item)}" data-news-key="${esc(item.slug)}" data-cursor="Read"><span class="episode-media"><img src="${esc(item.image)}" alt="" loading="lazy" decoding="async"></span><div class="news-card-meta">${newsTags(item)}<time>${esc(item.date.match(/\b\d{4}\b/)?.[0]||item.date)}</time></div><h3>${esc(item.title)}</h3></a>`;
+function blogCard({href,image,tags,title,excerpt,meta,search='',sectors=[],expertise=[],categories=tags,regions=[],countries=[],showRegionTags=true}){
+  return `<a class="blog-card" href="${href}" data-search="${esc(search.toLowerCase())}" data-chip-item="${esc(tags[0]||'')}" data-categories="${esc(JSON.stringify(categories))}" data-regions="${esc(JSON.stringify(regions))}" data-countries="${esc(JSON.stringify(countries))}" data-sectors="${esc(JSON.stringify(sectors))}" data-expertise="${esc(JSON.stringify(expertise))}">
     <span class="blog-media"><img src="${esc(image)}" alt="" loading="lazy" decoding="async"></span>
-    ${tags.some(Boolean)?tagPills(tags):''}<h3>${esc(title)}</h3>${excerpt?`<p>${esc(excerpt)}</p>`:''}
+    ${regions.length&&showRegionTags?newsTags({categories,regions}):tags.some(Boolean)?tagPills(tags):''}<h3>${esc(title)}</h3>${excerpt?`<p>${esc(excerpt)}</p>`:''}
     <span class="blog-meta">${meta.filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>')}</span></a>`;
 }
 /* Shared filters, with optional search and a visible result count. */
-function blogListing({items,cats,start='',searchLabel='',showCount=true,facets=[]}){
+function blogListing({items,cats,start='',searchLabel='',showCount=true,facets=[],kind='work',caseStart=''}){
   const sectors=[...new Set(facets.flatMap(item=>item.sectors))].sort();
   const expertise=new Set(facets.flatMap(item=>item.expertise));
-  const select=(key,label,all,options)=>`<label class="blog-facet"><span>${label}</span><select data-blog-filter="${key}"><option value="">${all}</option>${options.map(([value,text])=>`<option value="${esc(value)}">${esc(text)}</option>`).join('')}</select></label>`;
-  return `<section class="section blog-index" data-blog>
+  const select=(key,label,all,options,defaultValue='')=>`<label class="blog-facet"><span>${label}</span><select data-blog-filter="${key}"><option value="${esc(defaultValue)}">${all}</option>${options.map(([value,text])=>`<option value="${esc(value)}">${esc(text)}</option>`).join('')}</select></label>`;
+  const geography=activeRegion?select('country','Country','All countries',countriesForRegion(activeRegion.key).map(country=>[country,country])):select('region','Region','Global',Object.entries(NEWS_REGIONS).filter(([key])=>key!=='global'),'global');
+  return `<section class="section blog-index" data-blog data-content-kind="${kind}"${kind==='work'?` data-case-start="${esc(caseStart)}"`:''}>
     <div class="blog-tools"><div class="pill-track" role="group" aria-label="Filter"><button type="button" class="chip" aria-pressed="${!start}" data-chip="">All</button>${cats.map(c=>`<button type="button" class="chip" aria-pressed="${c===start}" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>
       <div class="blog-tools-right${searchLabel?'':' blog-tools-filters-only'}">${searchLabel?`<label class="blog-search">${icon.search}<span class="sr-only">${esc(searchLabel)}</span><input type="search" placeholder="${esc(searchLabel)}" data-blog-search autocomplete="off"></label>`:''}
-        <div class="blog-facets">${select('sector','Sector','All sectors',sectors.map(s=>[s,s]))}${select('expertise','Expertise','All expertise',services.filter(s=>expertise.has(s.slug)).map(s=>[s.slug,s.title]))}</div></div></div>
+        <div class="blog-facets">${geography}${select('sector','Sector','All sectors',sectors.map(s=>[s,s]))}${select('expertise','Expertise','All expertise',services.filter(s=>expertise.has(s.slug)).map(s=>[s.slug,s.title]))}</div></div></div>
     <div class="blog-status${showCount?'':' blog-status-no-count'}"><p class="blog-count${showCount?'':' sr-only'}" role="status">Showing <strong data-blog-shown>${items.length}</strong> of <strong>${items.length}</strong></p><button class="text-link" type="button" data-blog-clear hidden>Clear filters</button></div>
     <div class="blog-grid" data-chip-list data-chip-start="${esc(start)}">${items.join('')}</div>
     <p class="chip-empty" hidden>Nothing matches. Try another filter or search.</p></section>`;
@@ -4184,6 +4284,56 @@ function detailPage({trail,tags,title,byline,image,sections,after=''}){
     <div class="detail-body"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page <span>${sections.length} sections</span></p><ol>${sections.map(s=>`<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ol></nav>
       <div class="detail-content">${sections.map(s=>`<section id="${s.id}" class="detail-section"><h2>${esc(s.title)}</h2>${s.html}</section>`).join('')}</div></div></article>${after}`;
 }
+function initCaseStudies(){
+  const section=q('[data-content-kind="work"]');if(!section)return;
+  const grid=q('.blog-grid',section),cards=qa('.work-card',grid);
+  if(!cards.length)return;
+  const panel=document.createElement('section');panel.className='work-case-panel';panel.id='work-case-panel';panel.hidden=true;panel.tabIndex=-1;panel.setAttribute('role','region');grid.append(panel);
+  let active=null,resizeFrame=0;
+  function writeLocation(slug){
+    if(window.GraylingWP){const url=new URL(location.href);slug?url.searchParams.set('case',slug):url.searchParams.delete('case');url.hash=slug?'case-'+slug:'';history.replaceState(null,'',url.href)}
+    else history.replaceState(null,'',location.pathname+location.search+encodeRoute({office:activeOffice?.slug,region:activeRegion?.key,page:'work',case:slug||null}));
+  }
+  function position(){
+    if(!active)return;panel.hidden=true;
+    const visible=cards.filter(card=>!card.hidden),top=active.getBoundingClientRect().top;
+    const row=visible.filter(card=>Math.abs(card.getBoundingClientRect().top-top)<2);
+    (row.at(-1)||active).after(panel);panel.hidden=false;
+  }
+  function close(restoreFocus=true){
+    const button=active&&q('[data-case-toggle]',active);button?.setAttribute('aria-expanded','false');
+    if(button)button.setAttribute('aria-label','Expand '+q('h3',active).textContent);
+    panel.hidden=true;panel.replaceChildren();active=null;writeLocation(null);
+    if(restoreFocus){button?.focus({preventScroll:true});button?.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'nearest'})}
+  }
+  function open(card,scroll=true){
+    if(active===card){close();return}
+    if(active){const previous=q('[data-case-toggle]',active);previous.setAttribute('aria-expanded','false');previous.setAttribute('aria-label','Expand '+q('h3',active).textContent)}
+    active=card;const button=q('[data-case-toggle]',card),template=q('template[data-case-content]',card);
+    panel.replaceChildren(template.content.cloneNode(true));button.setAttribute('aria-expanded','true');
+    button.setAttribute('aria-label','Collapse '+q('h3',card).textContent);
+    panel.setAttribute('aria-labelledby',q('h2',panel).id);position();writeLocation(card.dataset.case);
+    if(!reduced.matches)animate(panel,{opacity:[0,1],transform:['translateY(16px)','none']},{duration:.45,ease:[.22,1,.36,1]});
+    panel.focus({preventScroll:true});if(scroll)panel.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'start'});
+  }
+  section.addEventListener('click',event=>{
+    const toggle=event.target.closest('[data-case-toggle]');
+    const card=event.target.closest('.work-card');
+    if(toggle||(card&&!event.target.closest('a,input,select,textarea')&&!window.getSelection()?.toString())){event.preventDefault();open(card)}
+    else if(event.target.closest('[data-case-close]'))close();
+  });
+  panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close()}});
+  section.addEventListener('content:filtered',()=>{
+    if(!active)return;
+    if(active.hidden){const hadFocus=panel.contains(document.activeElement);close(false);if(hadFocus)q('[data-chip][aria-pressed="true"]',section)?.focus()}
+    else position();
+  });
+  addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(position)});
+  document.fonts?.ready.then(position);
+  const selected=section.dataset.caseStart||params.get('case')||(route.page==='case'?params.get('id'):'');
+  const card=cards.find(card=>card.dataset.case===selected);if(card)open(card);
+  if(route.page==='case')document.title=`Our work${activeOffice?' in '+activeOffice.city:''} | Grayling Group`;
+}
 function initDetailToc(){
   const toc=q('.toc');if(!toc)return;const links=qa('a',toc),secs=links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
   const up=()=>{let cur=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<=innerHeight*.35)cur=s;if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];
@@ -4193,21 +4343,22 @@ function initDetailToc(){
 function initBlog(){
   qa('[data-blog]').forEach(sec=>{
     const input=q('[data-blog-search]',sec),shown=q('[data-blog-shown]',sec),empty=q('.chip-empty',sec),clear=q('[data-blog-clear]',sec);
-    const sector=q('[data-blog-filter="sector"]',sec),expertise=q('[data-blog-filter="expertise"]',sec);
-    const cards=qa('.blog-card',sec).map(card=>({card,sectors:JSON.parse(card.dataset.sectors),expertise:JSON.parse(card.dataset.expertise)}));
+    const sector=q('[data-blog-filter="sector"]',sec),expertise=q('[data-blog-filter="expertise"]',sec),region=q('[data-blog-filter="region"]',sec),country=q('[data-blog-filter="country"]',sec);
+    const cards=qa('.blog-card',sec).map(card=>({card,sectors:JSON.parse(card.dataset.sectors),expertise:JSON.parse(card.dataset.expertise),categories:JSON.parse(card.dataset.categories||JSON.stringify([card.dataset.chipItem])),regions:JSON.parse(card.dataset.regions||'[]'),countries:JSON.parse(card.dataset.countries||'[]')}));
     let category=q('[data-chip-list]',sec).dataset.chipStart||'';
     const apply=()=>{
-      const query=(input?.value||'').trim().toLowerCase();let count=0;
+      const query=(input?.value||'').trim().toLowerCase(),hasRegion=!!region?.value&&region.value!=='global';let count=0;
       cards.forEach(item=>{
-        const matches=(!category||item.card.dataset.chipItem===category)&&(!query||item.card.dataset.search.includes(query))&&(!sector.value||item.sectors.includes(sector.value))&&(!expertise.value||item.expertise.includes(expertise.value));
+        const matches=(!category||item.categories.includes(category))&&(!query||item.card.dataset.search.includes(query))&&(!sector.value||item.sectors.includes(sector.value))&&(!expertise.value||item.expertise.includes(expertise.value))&&(!hasRegion||item.regions.includes(region.value))&&(!country?.value||item.countries.includes(country.value));
         item.card.hidden=!matches;if(matches)count++;
       });
-      shown.textContent=count;empty.hidden=count>0;clear.hidden=!(category||query||sector.value||expertise.value);
+      shown.textContent=count;empty.hidden=count>0;clear.hidden=!(category||query||sector.value||expertise.value||hasRegion||country?.value);
       qa('.chip',sec).forEach(button=>button.setAttribute('aria-pressed',button.dataset.chip===category));
+      sec.dispatchEvent(new CustomEvent('content:filtered'));
     };
     q('.pill-track',sec).addEventListener('click',event=>{const button=event.target.closest('.chip');if(!button)return;category=button.dataset.chip;apply()});
-    input?.addEventListener('input',apply);sector.addEventListener('change',apply);expertise.addEventListener('change',apply);
-    clear.addEventListener('click',()=>{category='';if(input)input.value='';sector.value='';expertise.value='';apply();(input||q('.chip[aria-pressed="true"]',sec)).focus()});
+    input?.addEventListener('input',apply);sector.addEventListener('change',apply);expertise.addEventListener('change',apply);region?.addEventListener('change',apply);country?.addEventListener('change',apply);
+    clear.addEventListener('click',()=>{category='';if(input)input.value='';sector.value='';expertise.value='';if(region)region.value='global';if(country)country.value='';apply();(input||q('.chip[aria-pressed="true"]',sec)).focus()});
     apply();
   });
   initDetailToc();
@@ -4249,33 +4400,68 @@ function servicePage(slug){
      +`<section class="section"><div class="section-head"><h2>Other expertise</h2></div><ul class="news-list">${services.filter(x=>x!==s).map(x=>`<li><a class="news-item other-exp" href="${pageHref('service',x.slug)}"><h3>${esc(x.title)}</h3><span class="arrow-dot" aria-hidden="true">${LU.arrowRight}</span></a></li>`).join('')}</ul></section>`
      +ctaBand('Talk to our '+s.title+' team','Tell us about your challenge.',sectionHref(homeHref,'contact'),'Get in touch')});
 }
-function workPage(){
-  /* blog-8 layout: agency pills, search, count, card grid (same as News & views) */
-  const list=internalWork().map(w=>({...w,...contentFacetsFor('work',w.slug)})),order=['Grayling','CDR','CFF','Cirkle','Red Consultancy'],ags=order.filter(a=>list.some(w=>w.agency===a));
-  const cards=list.map(w=>blogCard({href:pageHref('case',w.slug),image:w.image,tags:[w.agency,w.category].filter(Boolean),title:w.title,excerpt:w.summary||EXCERPT,meta:[w.client,'Case study'],search:w.client+' '+w.title+' '+(w.category||'')+' '+w.agency,sectors:w.sectors,expertise:w.expertise}));
-  return pageHero([['Our work']],'Our work','Selected campaigns and programmes from across Grayling Group.')
-   +blogListing({items:cards,cats:ags,showCount:false,facets:list})
-   +ctaBand('Have a challenge like these?','Let’s talk about what we could do together.',sectionHref(homeHref,'contact'),'Get in touch');
+function caseStudyBySlug(slug){
+  const existing=internalWork().find(work=>work.slug===slug||slugify(work.title)===slug);if(existing)return {...existing,...contentFacetsFor('work',existing.slug)};
+  const example=regionalDummyContent('work').find(work=>work.slug===slug);if(example)return example;
+  for(const office of offices){
+    const titles=[...(office.cases||[]),...dummyPick(office.slug+'-cases',DUMMY.cases,2)].slice(0,2);
+    const title=titles.find(title=>slugify(title)===slug);
+    if(title)return {slug,title,client:'Client name',agency:office.agency,category:'Case study',image:stockFor(office.slug+title),summary:'Placeholder case study. Replace with a short summary of the challenge, approach and result.',...contentFacetsFor('work',slug)};
+  }
+  return null;
 }
-function casePage(slug){
-  const w=allWork.find(x=>x.slug===slug);if(!w)return notFound();
+function caseSections(work){
+  const stats=`<div class="case-stats">${[['3x','increase in share of voice'],['45m','earned media reach'],['12','markets involved']].map(([n,label])=>`<div><span>${n}</span><p>${label}</p></div>`).join('')}</div>`;
+  return [{id:'summary',title:'Summary',html:prose([work.summary])},{id:'challenge',title:'The challenge',html:prose([LOREM[0],LOREM[1]])},{id:'approach',title:'Our approach',html:prose([LOREM[1],LOREM[2]])+'<blockquote class="pull">“Trust is earned in every market, one conversation at a time.”</blockquote>'},{id:'results',title:'The results',html:stats+prose([LOREM[2]])}];
+}
+function officeWorkItems(office){
+  return officeCaseCards(office).map(card=>{const original=caseStudyBySlug(card.slug)||{};return {...original,...card,agency:office.name,client:original.client||'Client name',summary:original.summary||'Placeholder case study. Replace with a short summary of the challenge, approach and result.',regions:[office.regionKey],countries:[office.country],sectors:original.sectors?.length?original.sectors:['Cross-sector'],expertise:original.expertise?.length?original.expertise:['corporate-affairs']}});
+}
+const CASE_COMPACT_COPY={
+  [LOREM[0]]:'Strengthen trust and influence with the audiences that matter, while navigating local priorities and a changing communications landscape.',
+  [LOREM[1]]:'Bring local insight, international expertise and creative thinking together in a focused programme, shaped around the client’s goals.'
+};
+function compactCaseBody(sections){
+  const fragments=Object.fromEntries(sections.map(section=>{const node=document.createElement('div');node.innerHTML=section.html;return [section.id,node]}));
+  const text=id=>fragments[id]?.querySelector('p')?.textContent.trim()||'';
+  const excerpt=id=>{const original=text(id),words=original.split(/\s+/);return CASE_COMPACT_COPY[original]||(words.length>26?words.slice(0,26).join(' ')+'…':original)};
+  const quote=fragments.approach?.querySelector('blockquote')?.outerHTML||'',impact=fragments.results?.querySelector('.case-stats')?.outerHTML||'';
+  return `<p class="work-case-summary">${esc(text('summary'))}</p><div class="work-case-content"><div class="work-case-highlight">${quote}${impact?`<section class="work-case-impact"><h3>Impact</h3>${impact}</section>`:''}</div><div class="work-case-narrative"><section><h3>The challenge</h3><p>${esc(excerpt('challenge'))}</p></section><section><h3>Our approach</h3><p>${esc(excerpt('approach'))}</p></section></div></div>`;
+}
+function workListingCard(work){
+  const card=blogCard({href:pageHref('case',work.slug),image:work.image,tags:[work.agency],title:work.title,excerpt:'',meta:[work.client],search:work.client+' '+work.title+' '+(work.summary||'')+' '+(work.category||'')+' '+work.agency,sectors:work.sectors,expertise:work.expertise,regions:work.regions||[],countries:work.countries||[],showRegionTags:false});
+  const details=`<div class="work-case-heading"><div>${tagPills([work.client,work.agency])}<h2 id="case-title-${esc(work.slug)}">${esc(work.title)}</h2></div><button class="case-close" type="button" data-case-close aria-label="Close case study"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>${compactCaseBody(caseSections(work))}`;
+  return card.replace(/^<a class="blog-card" href="[^"]*"/,'<article class="blog-card work-card" data-case="'+esc(work.slug)+'"').replace(/<\/a>$/,`<button type="button" class="case-card-hit" aria-label="${esc('Expand '+work.title)}" aria-expanded="false" aria-controls="work-case-panel" data-case-toggle="${esc(work.slug)}"></button><template data-case-content="${esc(work.slug)}">${details}</template></article>`);
+}
+function workPage(){
+  /* Agency, Sector and Expertise filters retain the approved card grid. */
+  const list=isOfficeWork?officeWorkItems(activeOffice):[...internalWork().map(w=>({...w,...contentFacetsFor('work',w.slug)})),...regionalDummyContent('work',activeRegion?.key)],selected=params.get('case')||(route.page==='case'?params.get('id'):'');
+  const extra=selected&&(isOfficeWork?list.find(work=>work.slug===selected):caseStudyBySlug(selected));if(extra&&!list.some(work=>work.slug===extra.slug))list.unshift(extra);
+  const order=['Grayling','CDR','CFF','Cirkle','Red Consultancy'],ags=order.filter(a=>list.some(w=>w.agency===a));
+  const cards=list.map(workListingCard);
+  return pageHero([['Our work']],isOfficeWork?'Our work in '+activeOffice.city:'Our work','')
+   +blogListing({items:cards,cats:ags,searchLabel:'Search our work',showCount:false,facets:list,caseStart:extra?.slug||selected})
+   +ctaBand('Have a challenge like these?','Let’s talk about what we could do together.',sectionHref(homeHref,isOfficeWork?'office-contact':'contact'),'Get in touch');
+}
+function caseDetailPage(slug){
+  const w=allWork.find(x=>x.slug===slug)||caseStudyBySlug(slug);if(!w)return notFound();
   const stats=`<div class="case-stats">${[['3x','increase in share of voice'],['45m','earned media reach'],['12','markets involved']].map(([n,l])=>`<div><span>${n}</span><p>${l}</p></div>`).join('')}</div>`;
   return detailPage({trail:[['Our work',pageHref('work')],[w.client]],tags:[w.category,w.agency],title:w.title,image:w.image,
     byline:{name:w.client,role:'Client',meta:[w.agency,w.category]},
-    sections:[{id:'summary',title:'Summary',html:prose([w.summary])},{id:'challenge',title:'The challenge',html:prose([LOREM[0],LOREM[1]])+PH},{id:'approach',title:'Our approach',html:prose([LOREM[1],LOREM[2]])+'<blockquote class="pull">“Trust is earned in every market, one conversation at a time.”</blockquote>'},{id:'results',title:'The results',html:stats+prose([LOREM[2]])}],
+    sections:[{id:'summary',title:'Summary',html:prose([w.summary])},{id:'challenge',title:'The challenge',html:prose([LOREM[0],LOREM[1]])},{id:'approach',title:'Our approach',html:prose([LOREM[1],LOREM[2]])+'<blockquote class="pull">“Trust is earned in every market, one conversation at a time.”</blockquote>'},{id:'results',title:'The results',html:stats+prose([LOREM[2]])}],
     after:relatedWorkRail(slug)+relatedInsightsRail()});
 }
 function newsPage(){
-  const list=allNews(),types=[...new Set(list.map(n=>n.type))],start=params.get('type')==='podcast'?'Podcast':'';
-  const cards=list.map((n,i)=>blogCard({href:newsHref(n),image:n.image,tags:[n.type],title:n.title,excerpt:EXCERPT,meta:[n.date,n.length||READ[i%READ.length]],search:n.title+' '+n.type,sectors:n.sectors,expertise:n.expertise}));
-  return pageHero([['News & views']],'News & views','Insights, reports and podcasts from across Grayling Group.')+blogListing({items:cards,cats:types,start,searchLabel:'Search news & views',facets:list});
+  const list=[...allNews(),...regionalDummyContent('news',activeRegion?.key)],types=[...new Set(list.flatMap(n=>n.categories))],start=params.get('type')==='podcast'?'Podcast':'';
+  const cards=list.map((n,i)=>blogCard({href:newsHref(n),image:n.image,tags:[n.type],title:n.title,excerpt:EXCERPT,meta:[n.date,n.length||READ[i%READ.length]],search:n.title+' '+n.categories.join(' ')+' '+n.regions.map(key=>NEWS_REGIONS[key]).join(' '),sectors:n.sectors,expertise:n.expertise,categories:n.categories,regions:n.regions,countries:n.countries}));
+  return pageHero([['News & views']],'News & views','Insights, reports and podcasts from across Grayling Group.')+blogListing({items:cards,cats:types,start,searchLabel:'Search news & views',facets:list,kind:'news'});
 }
 function articlePage(slug){
-  const n=allNews().find(x=>x.slug===slug);if(!n)return notFound();
+  const n=[...allNews(),...regionalDummyContent('news')].find(x=>x.slug===slug);if(!n)return notFound();
   const author=withPhoto(globalTeam[0]||{name:'Grayling Group',role:''});
-  return detailPage({trail:[['News & views',pageHref('news')],[n.title]],tags:[n.type],title:n.title,image:n.image,
+  return detailPage({trail:[['News & views',pageHref('news')],[n.title]],tags:[...n.categories.map(newsCategoryLabel),...n.regions.map(key=>NEWS_REGIONS[key])],title:n.title,image:n.image,
     byline:{name:author.name,role:author.role,photo:author.photo,meta:[n.type,n.date,n.length||'5 min read']},
-    sections:[{id:'introduction',title:'Introduction',html:prose([LOREM[0],LOREM[1]])+PH},{id:'what-changed',title:'What has changed',html:prose([LOREM[2],LOREM[0]])+'<blockquote class="pull">“Trust is earned in every market, one conversation at a time.”</blockquote>'},{id:'what-it-means',title:'What it means for you',html:prose([LOREM[1]])},{id:'next-steps',title:'Next steps',html:prose([LOREM[2]])}],
+    sections:[{id:'introduction',title:'Introduction',html:prose(n.regionalDummy?[n.summary,LOREM[1]]:[LOREM[0],LOREM[1]])+PH},{id:'what-changed',title:'What has changed',html:prose([LOREM[2],LOREM[0]])+'<blockquote class="pull">“Trust is earned in every market, one conversation at a time.”</blockquote>'},{id:'what-it-means',title:'What it means for you',html:prose([LOREM[1]])},{id:'next-steps',title:'Next steps',html:prose([LOREM[2]])}],
     after:relatedInsightsRail(slug)});
 }
 function careersPage(){
@@ -4295,12 +4481,24 @@ function jobPage(slug){
    +ctaBand('Apply for this role','Send your CV and a short note about why this role suits you.',sectionHref(homeHref,'contact'),'Apply now')
    +`<section class="section"><div class="section-head"><h2>Other roles</h2></div><ul class="news-list">${jobs.filter(x=>x!==j).slice(0,4).map(x=>`<li><a class="news-item" href="${pageHref('job',x.slug)}"><span class="news-type">${esc(x.office)}</span><h3>${esc(x.title)}</h3><time>${esc(x.agency)}</time></a></li>`).join('')}</ul></section>`;
 }
+function sitemapPage(){
+  const globalPage=(page,id)=>encodeRoute({page,id});
+  const group=(title,links)=>`<section class="section page-split"><div class="section-head"><h2>${esc(title)}</h2></div><ul class="arrow-list">${links.map(([text,href])=>`<li><a href="${href}"><span class="arrow-dot" aria-hidden="true">${LU.arrowRight}</span><span>${esc(text)}</span></a></li>`).join('')}</ul></section>`;
+  return pageHero([['Sitemap']],'Sitemap','')
+    +group('Global',[["Home",globalHref],...['about','leadership','expertise','work','news','careers'].map(page=>[pageNames[page],globalPage(page)]),['Locations',sectionHref(globalHref,'locations')],['Get in touch',sectionHref(globalHref,'contact')]])
+    +group('Regions',regionPages.flatMap(region=>[[region.name,regionHref(region.key)],['Our work · '+region.name,encodeRoute({region:region.key,page:'work'})],['News & views · '+region.name,encodeRoute({region:region.key,page:'news'})]]))
+    +group('Global expertise',services.map(service=>[service.title,globalPage('service',service.slug)]))
+    +group('Offices',sortOffices(offices).map(office=>[`${office.name} ${office.city} · ${office.country}`,officeHref(office)]))
+    +group('Our work',internalWork().map(work=>[work.title,encodeRoute({page:'work',case:work.slug})]))
+    +group('News & views',allNews().map(item=>[item.title,globalPage('news',item.slug)]))
+    +group('Careers',jobs.map(job=>[job.title,globalPage('job',job.slug)]));
+}
 function pageMain(){
   const name=pageNames[route.page];if(!name)return notFound();
   const item=params.get('id');
-  const pages={about:aboutPage,leadership:leadershipPage,expertise:expertisePage,work:workPage,careers:careersPage};
+  const pages={about:aboutPage,leadership:leadershipPage,expertise:expertisePage,work:workPage,careers:careersPage,sitemap:sitemapPage};
   if(route.page==='service')return item?servicePage(item):expertisePage();
-  if(route.page==='case')return item?casePage(item):workPage();
+  if(route.page==='case')return workPage();
   if(route.page==='news')return item?articlePage(item):newsPage();
   if(route.page==='job')return item?jobPage(item):careersPage();
   if(pages[route.page])return pages[route.page]();
@@ -4326,28 +4524,30 @@ function notFound(){
 /* ---------- Footer ---------- */
 function footerHTML(){
   const s=site.social;
+  const footerHome=isOfficeWork?officeHref(activeOffice):globalHref;
+  const footerLinks=isOfficeWork?[['Office overview',footerHome],...['Leadership','Our work','Contact','Offices'].map((title,index)=>[title,sectionHref(footerHome,['office-leadership','office-work','office-contact','office-offices'][index])])]:[['About','#about'],['Our work','#work'],['Expertise','#expertise'],['Leadership','#leadership'],['News & views','#news'],['Careers','#careers'],['Locations','#locations'],['Get in touch','#contact']];
   return `<div class="footer-top">
-    <div class="footer-brand"><a class="brand" href="${globalHref}" aria-label="Grayling Group, Global home"><span class="group-logo" data-group-logo></span></a>
-      <ul class="social">${s.linkedin?`<li><a href="${s.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">${icon.linkedin}</a></li>`:''}${s.instagram?`<li><a href="${s.instagram}" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">${icon.instagram}</a></li>`:''}${s.x?`<li><a href="${s.x}" target="_blank" rel="noopener" aria-label="X (opens in a new tab)">${icon.x}</a></li>`:''}${s.facebook?`<li><a href="${s.facebook}" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)">f</a></li>`:''}</ul></div>
-    <nav aria-label="Footer"><h2>Explore</h2><ul>${[['About','#about'],['Expertise','#expertise'],['Our work','#work'],['Agencies','#agencies'],['Leadership','#leadership'],['News & views','#news'],['Careers','#careers'],['Locations','#locations'],['Get in touch','#contact']].map(([t,h])=>`<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></nav>
-    <nav aria-label="Our agencies"><h2>Agencies</h2><ul>${agencies.map(a=>`<li><a href="${a.url}" target="_blank" rel="noopener">${esc(a.name)}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul></nav>
+    <nav aria-label="Footer"><ul>${footerLinks.map(([t,h])=>`<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></nav>
   </div>
   <div class="footer-bottom">
-    <small>© 2026 Grayling Group</small>
-    <ul class="legal">${legalLinks.map(([t,h])=>`<li><a href="${h}" target="_blank" rel="noopener">${t}</a></li>`).join('')}<li><a href="${pageHref('sitemap')}">Sitemap</a></li><li><button type="button" data-cookie-settings>Cookie settings</button></li></ul>
-
+    <div class="footer-brand"><a class="brand" href="${footerHome}" aria-label="${isOfficeWork?esc(activeOffice.name+' '+activeOffice.city+' office home'):'Grayling Group, Global home'}"><span class="group-logo" data-group-logo></span></a></div>
+    <div class="footer-legal"><small>© 2026 Grayling Group</small>
+      <ul class="legal">${legalLinks.map(([t,h])=>`<li><a href="${h}" target="_blank" rel="noopener">${t}</a></li>`).join('')}<li><a href="${encodeRoute({page:'sitemap'})}">Sitemap</a></li><li><button type="button" data-cookie-settings>Cookie settings</button></li></ul></div>
+    <ul class="social">${s.linkedin?`<li><a href="${s.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">${icon.linkedin}</a></li>`:''}${s.instagram?`<li><a href="${s.instagram}" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">${icon.instagram}</a></li>`:''}${s.x?`<li><a href="${s.x}" target="_blank" rel="noopener" aria-label="X (opens in a new tab)">${icon.x}</a></li>`:''}${s.facebook?`<li><a href="${s.facebook}" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)">f</a></li>`:''}</ul>
   </div>`;
 }
 
 /* ---------- Render ---------- */
+function mainHTML(){
+  if(route.office)return activeOffice?(isOfficeWork?workPage():officeMain(activeOffice)):notFound();
+  if(route.page)return pageMain();
+  return route.region&&!activeRegion?notFound():siteMain();
+}
 const main=q('#main');
 const mapSVG=q('#map-svg-source')?.innerHTML||'';
 let isPrerendered=main.dataset.prerendered==='global';
 if(!(isPrerendered&&!route.office&&!route.region&&!route.page)){
-  if(route.office) main.innerHTML=activeOffice?officeMain(activeOffice):notFound();
-  else if(route.page) main.innerHTML=pageMain();
-  else if(route.region&&!activeRegion) main.innerHTML=notFound();
-  else main.innerHTML=siteMain();
+  main.innerHTML=mainHTML();
   q('#site-footer').innerHTML=footerHTML();
 }
 
@@ -4378,7 +4578,8 @@ qa('.primary a[href^="#"],.mobile-nav a[href^="#"],.dropdown-panel a[href^="#"],
   a.setAttribute('href',sectionHref(toGlobal?globalHref:regionHref(activeRegion.key),id));
 
 });
-if(route.office)q('.header-cta').href='#office-contact';
+if(isOfficeWork){q('.site-header .brand').href=officeHref(activeOffice);q('.site-header .brand').setAttribute('aria-label',activeOffice.name+' '+activeOffice.city+' office home');q('.header-cta').href=sectionHref(homeHref,'office-contact')}
+else if(route.office)q('.header-cta').href='#office-contact';
 q('.header-cta').insertAdjacentHTML('beforeend',LU.arrowRight);
 
 function initDropdown(){
@@ -4696,7 +4897,7 @@ function initRails(){
       if(bar)bar.style.transform=`scaleX(${max>0?Math.max(.08,(rail.scrollLeft+rail.clientWidth)/rail.scrollWidth):1})`};
     prev?.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:reduced.matches?'auto':'smooth'}));
     next?.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:reduced.matches?'auto':'smooth'}));
-    rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'})}});
+    rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:reduced.matches?'auto':'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:reduced.matches?'auto':'smooth'})}});
     rail.addEventListener('scroll',update,{passive:true});addEventListener('resize',update);requestAnimationFrame(update);
   });
 }
@@ -5257,12 +5458,12 @@ function intro(){
 }
 
 /* ---------- Start ---------- */
-initRegionalStory();initParallax();initRails();initCine();initWork();enhanceFilters();initJobs();initLeaders();initExpertise();initExp5();initAgencies();initChips();initBlog();initBenefits();initNews();initCursor();initForms();initLocations();initOfficeNav();initReveal();initCounters();
+initRegionalStory();initParallax();initRails();initCine();initWork();enhanceFilters();initJobs();initLeaders();initExpertise();initExp5();initAgencies();initChips();initBlog();initCaseStudies();initBenefits();initNews();initCursor();initForms();initLocations();initOfficeNav();initReveal();initCounters();
 intro().then(()=>{heroIn();return cookieFlow()}).then(locationFlow);
 /* Scroll to a section named in the route (--s-locations) or a plain #id */
 const startSection=params.get('s')||(location.hash&&!isRouteHash(location.hash)?location.hash.slice(1):'');
 try{history.scrollRestoration='manual'}catch{}
-if(startSection)requestAnimationFrame(()=>document.getElementById(startSection)?.scrollIntoView());else if(hashRoute())scrollTo(0,0);
+if(startSection)requestAnimationFrame(()=>document.getElementById(startSection)?.scrollIntoView());else if(hashRoute()&&!params.get('case')&&route.page!=='case')scrollTo(0,0);
 /* In-page links (#about) scroll without touching the route; route links (#region-…) load the new page */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const h=a.getAttribute('href');
   if(isRouteHash(h)){if(e.ctrlKey||e.metaKey||e.shiftKey||a.target==='_blank')return;e.preventDefault();
