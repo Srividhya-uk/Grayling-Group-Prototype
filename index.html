@@ -2334,6 +2334,15 @@ html[data-route="office"] #office-work .case-card p{color:rgba(255,255,255,.85)}
 .site-footer .social a:hover{background:transparent;color:var(--yellow)}
 @media(max-width:1000px){.site-footer .footer-top>nav{width:100%}.site-footer .footer-bottom{grid-template-columns:minmax(0,1fr) auto;row-gap:32px;margin-top:48px}.footer-legal{grid-column:1/-1;grid-row:2}.site-footer .social{grid-column:2;grid-row:1}}
 @media(max-width:600px){.site-footer .footer-top{min-height:0}.site-footer .footer-top nav[aria-label="Footer"] ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:12px 24px}.site-footer .footer-bottom{grid-template-columns:minmax(0,1fr)}.site-footer .social{grid-column:1;grid-row:2}.footer-legal{grid-row:3;align-items:flex-start;text-align:left}.site-footer .legal{justify-content:flex-start}}
+/* Keep each approved About point to one sentence per line. */
+.why-two-line-item{container-type:inline-size}
+.why-item .why-heading-two-lines{max-width:none;font-size:min(var(--fs-h2),7vw)!important}
+.why-heading-two-lines>span{display:block;white-space:nowrap}
+@supports(font-size:1cqi){.why-item .why-heading-two-lines{font-size:min(var(--fs-h2),9cqi)!important}}
+/* Decorative mesh stays behind the footer; the existing navy is unchanged. */
+.site-footer{position:relative;isolation:isolate;overflow:hidden}
+.site-footer>.footer-wave-mesh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+.site-footer>.footer-top,.site-footer>.footer-bottom{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -2400,9 +2409,9 @@ html[data-route="office"] #office-work .case-card p{color:rgba(255,255,255,.85)}
 <main id="main" data-prerendered="global"><section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-media" aria-hidden="true" style=""></div>
     <div class="hero-content">
-      <h1 id="hero-title" data-i18n="heroTitle">Five specialist agencies.<br><em>One global group.</em></h1>
+      <h1 id="hero-title" data-i18n="heroTitle">We find, create and prove <em>advantage.</em></h1>
       <div class="hero-foot">
-        <p class="hero-intro" data-i18n="heroIntro">Grayling, CDR, CFF, Cirkle and Red Consultancy help organisations build brands, protect reputations and engage the people who shape their markets.</p>
+        <p class="hero-intro" data-i18n="heroIntro">We combine senior counsel, public affairs and creative brand communications to help you build trust, strengthen reputation and grow.</p>
         <div class="hero-actions">
           <a class="text-link light" href="#agencies">Meet our agencies<svg class="lu lu-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path class="lu-head" d="m12 5 7 7-7 7"></path></svg></a>
         </div>
@@ -2412,7 +2421,7 @@ html[data-route="office"] #office-work .case-card p{color:rgba(255,255,255,.85)}
 <section class="about" id="about" aria-labelledby="about-title">
     <div class="why">
       <div class="why-left"><h2 id="about-title" class="why-title">One connected group,<br>since 1980.</h2></div>
-      <ol class="why-list"><li class="why-item on"><h3>Local insight in every market</h3><p>Teams in every market know the people, media and politics of the places they work, so advice starts from local reality.</p></li><li class="why-item"><h3>Specialist depth across five agencies</h3><p>Grayling, CDR, CFF, Cirkle and Red Consultancy each bring dedicated expertise, from consumer PR to transactions and public affairs.</p></li><li class="why-item"><h3>Global reach as one group</h3><p>Briefs that span markets run through one connected team across North America, APAC, the UK, and Europe and the Middle East.</p></li></ol>
+      <ol class="why-list"><li class="why-item on why-two-line-item"><h3 class="why-heading-two-lines"><span>Senior counsel.</span> <span>Clear direction.</span></h3><p>Built around corporate advisory, we help you navigate complex decisions, shape your reputation and engage the audiences that matter.</p></li><li class="why-item why-two-line-item"><h3 class="why-heading-two-lines"><span>Global reach.</span> <span>Local understanding.</span></h3><p>More than 30 offices and a global affiliate network connect you to the people, business and policy shaping your markets.</p></li><li class="why-item why-two-line-item"><h3 class="why-heading-two-lines"><span>Creative thinking.</span> <span>Meaningful impact.</span></h3><p>We turn insight into brand stories and communications that move people, earn trust and support growth.</p></li></ol>
     </div>
   </section>
   <section class="clients" id="clients" aria-label="Our clients">
@@ -3387,13 +3396,13 @@ const sites = {
     description:'Grayling Group brings together Grayling, CDR, CFF, Cirkle and Red Consultancy.',
     heroImage:img('1.jpg'),
     heroLabel:'Grayling Group',
-    heroTitle:'Five specialist agencies.<br><em>One global group.</em>',
-    heroIntro:'Grayling, CDR, CFF, Cirkle and Red Consultancy help organisations build brands, protect reputations and engage the people who shape their markets.',
+    heroTitle:'We find, create and prove <em>advantage.</em>',
+    heroIntro:'We combine senior counsel, public affairs and creative brand communications to help you build trust, strengthen reputation and grow.',
     ticker:['5 agencies','4 regions','Grayling','CDR','CFF','Cirkle','Red Consultancy'],
     aboutLabel:'About Grayling Group',
     aboutEyebrow:'Why Grayling Group',
     aboutStatement:['One connected group,','since 1980.'],
-    aboutPoints:[['Local insight in every market','Teams in every market know the people, media and politics of the places they work, so advice starts from local reality.'],['Specialist depth across five agencies','Grayling, CDR, CFF, Cirkle and Red Consultancy each bring dedicated expertise, from consumer PR to transactions and public affairs.'],['Global reach as one group','Briefs that span markets run through one connected team across North America, APAC, the UK, and Europe and the Middle East.']],
+    aboutPoints:[['Senior counsel. Clear direction.','Built around corporate advisory, we help you navigate complex decisions, shape your reputation and engage the audiences that matter.'],['Global reach. Local understanding.','More than 30 offices and a global affiliate network connect you to the people, business and policy shaping your markets.'],['Creative thinking. Meaningful impact.','We turn insight into brand stories and communications that move people, earn trust and support growth.']],
     aboutTitle:'Local knowledge.<br>Global reach.',
     aboutIntro:'We bring together specialists in brand communications, corporate and financial communications, and public affairs. Clients can work with a team that knows their market, or draw on expertise across the Group for a multi-market brief.',
     stat:1980, statPrefix:'Since', statSuffix:'', statLabel:'helping organisations reach the audiences who matter',
@@ -3785,7 +3794,7 @@ function heroSection(){
     <div class="hero-content">
       <h1 id="hero-title" data-i18n="heroTitle">${T('heroTitle')}</h1>
       <div class="hero-foot">
-        <p class="hero-intro" data-i18n="heroIntro">${esc(T('heroIntro'))}</p>
+        <p class="hero-intro" data-i18n="heroIntro">${esc(T('heroIntro')).replace(/\n\n/g,'<br><br>')}</p>
         <div class="hero-actions">
           ${activeRegion?`<a class="text-link light" href="#locations">Explore locations${LU.arrowRight}</a>`:`<a class="text-link light" href="#agencies">Meet our agencies${LU.arrowRight}</a>`}
         </div>
@@ -3797,10 +3806,11 @@ function heroSection(){
 function aboutSection(){
   const st=site.aboutStatement||[site.name,''],pts=site.aboutPoints||[];
   const wordSpans=(line,cls)=>line.split(' ').map(w=>`<span class="cine-word ${cls}">${esc(w)}</span>`).join(' ');
+  const heading=t=>site.key==='global'&&!activeRegion?t.split(/(?<=\.)\s+/):[t];
   return `<section class="about" id="about" aria-labelledby="about-title">
     <div class="why">
       <div class="why-left"><h2 id="about-title" class="why-title">${esc(st[0])}<br>${esc(st[1])}</h2></div>
-      <ol class="why-list">${pts.map(([t,d],i)=>`<li class="why-item${i===0?' on':''}"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+      <ol class="why-list">${pts.map(([t,d],i)=>{const lines=heading(t),twoLines=lines.length===2;return `<li class="why-item${i===0?' on':''}${twoLines?' why-two-line-item':''}"><h3${twoLines?' class="why-heading-two-lines"':''}>${twoLines?lines.map(line=>`<span>${esc(line)}</span>`).join(' '):esc(t)}</h3><p>${esc(d)}</p></li>`}).join('')}</ol>
     </div>
   </section>
   <section class="clients" id="clients" aria-label="Our clients">
@@ -5457,8 +5467,123 @@ function intro(){
   });
 }
 
+/* Footer mesh adapted from Hamza Al-Bulushi's WaveMesh:
+   https://github.com/ham7a311/Vitrine/tree/main/src/registry/backgrounds/wave-mesh
+
+MIT License
+Copyright (c) 2026 Hamza Al-Bulushi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+function initFooterMesh(){
+  const host=q('#site-footer');
+  if(!host||q('.footer-wave-mesh',host))return;
+  const canvas=document.createElement('canvas');
+  let ctx;try{ctx=canvas.getContext('2d')}catch{return}
+  if(!ctx)return;
+  canvas.className='footer-wave-mesh';canvas.setAttribute('aria-hidden','true');
+  host.prepend(canvas);
+  const finePointer=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const near=.35,far=3.4,cameraHeight=.62;
+  const pointer={x:0,z:1.4,strength:0,targetX:0,targetZ:1.4,targetStrength:0};
+  const rings=[];
+  let width=0,height=0,columns=0,rows=0,focal=0,horizon=0,frameId=0,lastFrame=-Infinity,suspended=false;
+  const bounds=host.getBoundingClientRect();
+  let visible=bounds.bottom>0&&bounds.top<innerHeight;
+  const started=performance.now();
+  const seconds=()=>reduced.matches?3:(performance.now()-started)/1000;
+  const resize=()=>{
+    const nextWidth=host.clientWidth,nextHeight=host.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+    if(width===nextWidth&&height===nextHeight&&canvas.width===Math.round(nextWidth*dpr))return;
+    width=nextWidth;height=nextHeight;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    focal=Math.max(width*.3,height*.9);horizon=height*.05;
+    columns=Math.round(Math.min(finePointer?120:64,Math.max(40,width/11)));
+    rows=Math.round(Math.min(finePointer?74:40,Math.max(32,height/8)));
+  };
+  const waveHeight=(x,z,time)=>{
+    let y=.085*Math.sin(x*2.2+time*.7)+.07*Math.sin(z*2.9-time*.9+x*.8)+.03*Math.sin((x+z)*6.1+time*1.6);
+    const distanceSquared=(x-pointer.x)**2+(z-pointer.z)**2;
+    y+=.24*pointer.strength*Math.exp(-distanceSquared/.07);
+    for(const ring of rings){
+      const age=time-ring.time,distance=Math.hypot(x-ring.x,z-ring.z),front=age*1.15;
+      y+=.2*Math.exp(-((distance-front)**2)/.014)*Math.exp(-age*.75);
+    }
+    return y;
+  };
+  const draw=time=>{
+    ctx.clearRect(0,0,width,height);if(!width||!height)return;
+    pointer.x+=(pointer.targetX-pointer.x)*.1;pointer.z+=(pointer.targetZ-pointer.z)*.1;
+    pointer.strength+=(pointer.targetStrength-pointer.strength)*.06;
+    while(rings.length&&time-rings[0].time>5)rings.shift();
+    const halfWidth=(width/2/focal)*far*1.05;
+    for(let row=0;row<rows;row++){
+      const z=far*Math.pow(near/far,row/(rows-1));
+      const fog=Math.pow(1-(z-near)/(far-near),1.25),size=Math.max(.8,Math.min(3.2,2.3/z));
+      ctx.fillStyle=`rgba(170,201,232,${.15+fog*.6})`;
+      for(let column=0;column<columns;column++){
+        const x=-halfWidth+column/(columns-1)*halfWidth*2,sx=width/2+(x/z)*focal;
+        if(sx<-4||sx>width+4)continue;
+        const sy=horizon+((cameraHeight-waveHeight(x,z,time))/z)*focal;
+        if(sy>=-4&&sy<=height+4)ctx.fillRect(sx-size/2,sy-size/2,size,size);
+      }
+    }
+  };
+  const active=()=>visible&&!document.hidden&&!suspended&&!reduced.matches;
+  const stop=()=>{if(frameId)cancelAnimationFrame(frameId);frameId=0};
+  const loop=timestamp=>{
+    frameId=0;if(!active())return;
+    if(timestamp-lastFrame>=1000/30){lastFrame=timestamp;resize();draw(seconds())}
+    frameId=requestAnimationFrame(loop);
+  };
+  const wake=()=>{if(active()&&!frameId)frameId=requestAnimationFrame(loop)};
+  const update=()=>{stop();resize();if(reduced.matches){pointer.strength=0;rings.length=0}draw(seconds());wake()};
+  const ground=event=>{
+    const rect=host.getBoundingClientRect(),sx=event.clientX-rect.left,sy=event.clientY-rect.top;
+    if(!focal||sx<0||sx>width||sy<=horizon+4||sy>height)return null;
+    const z=Math.min(far,Math.max(near,cameraHeight*focal/(sy-horizon)));
+    return {x:(sx-width/2)*z/focal,z};
+  };
+  if(finePointer)host.addEventListener('pointermove',event=>{
+    if(reduced.matches)return;
+    const point=ground(event);pointer.targetStrength=point?1:0;
+    if(point){pointer.targetX=point.x;pointer.targetZ=point.z}
+  },{passive:true});
+  host.addEventListener('pointerleave',()=>{pointer.targetStrength=0},{passive:true});
+  host.addEventListener('pointerdown',event=>{
+    if(reduced.matches||event.target.closest('a,button,input,select,textarea'))return;
+    const point=ground(event);if(point){if(rings.length===8)rings.shift();rings.push({...point,time:seconds()})}
+  },{passive:true});
+  if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{
+    visible=entries.some(entry=>entry.isIntersecting);if(visible)wake();else stop();
+  }).observe(host);
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(update).observe(host);
+  addEventListener('resize',update,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else wake()});
+  reduced.addEventListener?.('change',update);
+  addEventListener('pagehide',()=>{suspended=true;stop()});
+  addEventListener('pageshow',()=>{suspended=false;wake()});
+  update();
+}
+
 /* ---------- Start ---------- */
-initRegionalStory();initParallax();initRails();initCine();initWork();enhanceFilters();initJobs();initLeaders();initExpertise();initExp5();initAgencies();initChips();initBlog();initCaseStudies();initBenefits();initNews();initCursor();initForms();initLocations();initOfficeNav();initReveal();initCounters();
+initRegionalStory();initParallax();initRails();initCine();initWork();enhanceFilters();initJobs();initLeaders();initExpertise();initExp5();initAgencies();initChips();initBlog();initCaseStudies();initBenefits();initNews();initCursor();initForms();initLocations();initOfficeNav();initReveal();initCounters();initFooterMesh();
 intro().then(()=>{heroIn();return cookieFlow()}).then(locationFlow);
 /* Scroll to a section named in the route (--s-locations) or a plain #id */
 const startSection=params.get('s')||(location.hash&&!isRouteHash(location.hash)?location.hash.slice(1):'');
